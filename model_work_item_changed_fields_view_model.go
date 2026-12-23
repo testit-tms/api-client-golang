@@ -42,6 +42,7 @@ type WorkItemChangedFieldsViewModel struct {
 	VersionNumber Int32ChangedFieldViewModel `json:"versionNumber"`
 	EntityTypeName StringChangedFieldViewModel `json:"entityTypeName"`
 	ParentId GuidNullableChangedFieldViewModel `json:"parentId"`
+	RelatedWorkItems NullableRelatedWorkItemChangeViewModelArrayChangedFieldViewModel `json:"relatedWorkItems,omitempty"`
 }
 
 type _WorkItemChangedFieldsViewModel WorkItemChangedFieldsViewModel
@@ -622,6 +623,48 @@ func (o *WorkItemChangedFieldsViewModel) SetParentId(v GuidNullableChangedFieldV
 	o.ParentId = v
 }
 
+// GetRelatedWorkItems returns the RelatedWorkItems field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemChangedFieldsViewModel) GetRelatedWorkItems() RelatedWorkItemChangeViewModelArrayChangedFieldViewModel {
+	if o == nil || IsNil(o.RelatedWorkItems.Get()) {
+		var ret RelatedWorkItemChangeViewModelArrayChangedFieldViewModel
+		return ret
+	}
+	return *o.RelatedWorkItems.Get()
+}
+
+// GetRelatedWorkItemsOk returns a tuple with the RelatedWorkItems field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemChangedFieldsViewModel) GetRelatedWorkItemsOk() (*RelatedWorkItemChangeViewModelArrayChangedFieldViewModel, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RelatedWorkItems.Get(), o.RelatedWorkItems.IsSet()
+}
+
+// HasRelatedWorkItems returns a boolean if a field has been set.
+func (o *WorkItemChangedFieldsViewModel) HasRelatedWorkItems() bool {
+	if o != nil && o.RelatedWorkItems.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRelatedWorkItems gets a reference to the given NullableRelatedWorkItemChangeViewModelArrayChangedFieldViewModel and assigns it to the RelatedWorkItems field.
+func (o *WorkItemChangedFieldsViewModel) SetRelatedWorkItems(v RelatedWorkItemChangeViewModelArrayChangedFieldViewModel) {
+	o.RelatedWorkItems.Set(&v)
+}
+// SetRelatedWorkItemsNil sets the value for RelatedWorkItems to be an explicit nil
+func (o *WorkItemChangedFieldsViewModel) SetRelatedWorkItemsNil() {
+	o.RelatedWorkItems.Set(nil)
+}
+
+// UnsetRelatedWorkItems ensures that no value is present for RelatedWorkItems, not even an explicit nil
+func (o *WorkItemChangedFieldsViewModel) UnsetRelatedWorkItems() {
+	o.RelatedWorkItems.Unset()
+}
+
 func (o WorkItemChangedFieldsViewModel) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -657,6 +700,9 @@ func (o WorkItemChangedFieldsViewModel) ToMap() (map[string]interface{}, error) 
 	toSerialize["versionNumber"] = o.VersionNumber
 	toSerialize["entityTypeName"] = o.EntityTypeName
 	toSerialize["parentId"] = o.ParentId
+	if o.RelatedWorkItems.IsSet() {
+		toSerialize["relatedWorkItems"] = o.RelatedWorkItems.Get()
+	}
 	return toSerialize, nil
 }
 

@@ -18,6 +18,8 @@ Name | Type | Description | Notes
 **Id** | **string** |  | 
 **LockedById** | Pointer to **NullableString** |  | [optional] 
 **Tags** | Pointer to [**[]TagModel**](TagModel.md) |  | [optional] 
+**Url** | Pointer to **NullableString** |  | [optional] 
+**BindDefectsToExternalIssueEnabled** | Pointer to **NullableBool** | Null does not change the setting, false disables the linking | [optional] 
 **Name** | **string** |  | 
 **StartDate** | Pointer to **NullableTime** | Used for analytics | [optional] 
 **EndDate** | Pointer to **NullableTime** | Used for analytics | [optional] 
@@ -447,6 +449,76 @@ HasTags returns a boolean if a field has been set.
 `func (o *TestPlanWithAnalyticModel) UnsetTags()`
 
 UnsetTags ensures that no value is present for Tags, not even an explicit nil
+### GetUrl
+
+`func (o *TestPlanWithAnalyticModel) GetUrl() string`
+
+GetUrl returns the Url field if non-nil, zero value otherwise.
+
+### GetUrlOk
+
+`func (o *TestPlanWithAnalyticModel) GetUrlOk() (*string, bool)`
+
+GetUrlOk returns a tuple with the Url field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUrl
+
+`func (o *TestPlanWithAnalyticModel) SetUrl(v string)`
+
+SetUrl sets Url field to given value.
+
+### HasUrl
+
+`func (o *TestPlanWithAnalyticModel) HasUrl() bool`
+
+HasUrl returns a boolean if a field has been set.
+
+### SetUrlNil
+
+`func (o *TestPlanWithAnalyticModel) SetUrlNil(b bool)`
+
+ SetUrlNil sets the value for Url to be an explicit nil
+
+### UnsetUrl
+`func (o *TestPlanWithAnalyticModel) UnsetUrl()`
+
+UnsetUrl ensures that no value is present for Url, not even an explicit nil
+### GetBindDefectsToExternalIssueEnabled
+
+`func (o *TestPlanWithAnalyticModel) GetBindDefectsToExternalIssueEnabled() bool`
+
+GetBindDefectsToExternalIssueEnabled returns the BindDefectsToExternalIssueEnabled field if non-nil, zero value otherwise.
+
+### GetBindDefectsToExternalIssueEnabledOk
+
+`func (o *TestPlanWithAnalyticModel) GetBindDefectsToExternalIssueEnabledOk() (*bool, bool)`
+
+GetBindDefectsToExternalIssueEnabledOk returns a tuple with the BindDefectsToExternalIssueEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBindDefectsToExternalIssueEnabled
+
+`func (o *TestPlanWithAnalyticModel) SetBindDefectsToExternalIssueEnabled(v bool)`
+
+SetBindDefectsToExternalIssueEnabled sets BindDefectsToExternalIssueEnabled field to given value.
+
+### HasBindDefectsToExternalIssueEnabled
+
+`func (o *TestPlanWithAnalyticModel) HasBindDefectsToExternalIssueEnabled() bool`
+
+HasBindDefectsToExternalIssueEnabled returns a boolean if a field has been set.
+
+### SetBindDefectsToExternalIssueEnabledNil
+
+`func (o *TestPlanWithAnalyticModel) SetBindDefectsToExternalIssueEnabledNil(b bool)`
+
+ SetBindDefectsToExternalIssueEnabledNil sets the value for BindDefectsToExternalIssueEnabled to be an explicit nil
+
+### UnsetBindDefectsToExternalIssueEnabled
+`func (o *TestPlanWithAnalyticModel) UnsetBindDefectsToExternalIssueEnabled()`
+
+UnsetBindDefectsToExternalIssueEnabled ensures that no value is present for BindDefectsToExternalIssueEnabled, not even an explicit nil
 ### GetName
 
 `func (o *TestPlanWithAnalyticModel) GetName() string`

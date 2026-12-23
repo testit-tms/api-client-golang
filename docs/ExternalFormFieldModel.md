@@ -9,21 +9,21 @@ Name | Type | Description | Notes
 **HelpText** | Pointer to **NullableString** |  | [optional] 
 **Type** | Pointer to **NullableString** |  | [optional] 
 **ArrayValuesType** | Pointer to **NullableString** |  | [optional] 
-**DefaultValue** | Pointer to **interface{}** |  | [optional] 
+**DefaultValue** | **interface{}** |  | 
 **IsCustomValueAllowed** | **bool** |  | 
 **AutoCompleteUrl** | Pointer to **NullableString** |  | [optional] 
 **ControlType** | Pointer to **NullableString** |  | [optional] 
 **MinLength** | Pointer to **NullableFloat64** |  | [optional] 
 **MaxLength** | Pointer to **NullableFloat64** |  | [optional] 
 **IsRequired** | Pointer to **NullableBool** |  | [optional] 
-**Min** | Pointer to **interface{}** |  | [optional] 
-**Max** | Pointer to **interface{}** |  | [optional] 
+**Min** | **interface{}** |  | 
+**Max** | **interface{}** |  | 
 
 ## Methods
 
 ### NewExternalFormFieldModel
 
-`func NewExternalFormFieldModel(isCustomValueAllowed bool, ) *ExternalFormFieldModel`
+`func NewExternalFormFieldModel(defaultValue interface{}, isCustomValueAllowed bool, min interface{}, max interface{}, ) *ExternalFormFieldModel`
 
 NewExternalFormFieldModel instantiates a new ExternalFormFieldModel object
 This constructor will assign default values to properties that have it defined,
@@ -232,11 +232,6 @@ and a boolean to check if the value has been set.
 
 SetDefaultValue sets DefaultValue field to given value.
 
-### HasDefaultValue
-
-`func (o *ExternalFormFieldModel) HasDefaultValue() bool`
-
-HasDefaultValue returns a boolean if a field has been set.
 
 ### SetDefaultValueNil
 
@@ -462,11 +457,6 @@ and a boolean to check if the value has been set.
 
 SetMin sets Min field to given value.
 
-### HasMin
-
-`func (o *ExternalFormFieldModel) HasMin() bool`
-
-HasMin returns a boolean if a field has been set.
 
 ### SetMinNil
 
@@ -497,11 +487,6 @@ and a boolean to check if the value has been set.
 
 SetMax sets Max field to given value.
 
-### HasMax
-
-`func (o *ExternalFormFieldModel) HasMax() bool`
-
-HasMax returns a boolean if a field has been set.
 
 ### SetMaxNil
 

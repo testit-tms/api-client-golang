@@ -21,7 +21,7 @@ var _ MappedNullable = &WorkItemGroupModel{}
 
 // WorkItemGroupModel struct for WorkItemGroupModel
 type WorkItemGroupModel struct {
-	Key interface{} `json:"key,omitempty"`
+	Key interface{} `json:"key"`
 	Size int32 `json:"size"`
 	WorkItems []WorkItemShortModel `json:"workItems"`
 }
@@ -32,8 +32,9 @@ type _WorkItemGroupModel WorkItemGroupModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkItemGroupModel(size int32, workItems []WorkItemShortModel) *WorkItemGroupModel {
+func NewWorkItemGroupModel(key interface{}, size int32, workItems []WorkItemShortModel) *WorkItemGroupModel {
 	this := WorkItemGroupModel{}
+	this.Key = key
 	this.Size = size
 	this.WorkItems = workItems
 	return &this
@@ -47,16 +48,18 @@ func NewWorkItemGroupModelWithDefaults() *WorkItemGroupModel {
 	return &this
 }
 
-// GetKey returns the Key field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetKey returns the Key field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *WorkItemGroupModel) GetKey() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.Key
 }
 
-// GetKeyOk returns a tuple with the Key field value if set, nil otherwise
+// GetKeyOk returns a tuple with the Key field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WorkItemGroupModel) GetKeyOk() (*interface{}, bool) {
@@ -66,16 +69,7 @@ func (o *WorkItemGroupModel) GetKeyOk() (*interface{}, bool) {
 	return &o.Key, true
 }
 
-// HasKey returns a boolean if a field has been set.
-func (o *WorkItemGroupModel) HasKey() bool {
-	if o != nil && !IsNil(o.Key) {
-		return true
-	}
-
-	return false
-}
-
-// SetKey gets a reference to the given interface{} and assigns it to the Key field.
+// SetKey sets field value
 func (o *WorkItemGroupModel) SetKey(v interface{}) {
 	o.Key = v
 }
@@ -151,6 +145,7 @@ func (o *WorkItemGroupModel) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"key",
 		"size",
 		"workItems",
 	}

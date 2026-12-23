@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **WorkItemCreatedByIds** | Pointer to **[]string** | Specifies a work item creator IDs to search for | [optional] 
 **WorkItemModifiedDate** | Pointer to [**NullableDateTimeRangeSelectorModel**](DateTimeRangeSelectorModel.md) | Specifies a work item range of last modification date to search for | [optional] 
 **WorkItemModifiedByIds** | Pointer to **[]string** | Specifies a work item last editor IDs to search for | [optional] 
+**InquiryFilter** | Pointer to [**NullableIFilter**](IFilter.md) | Specifies inquiry filter over result. | [optional] 
 
 ## Methods
 
@@ -852,6 +853,41 @@ HasWorkItemModifiedByIds returns a boolean if a field has been set.
 `func (o *TestPlanTestPointsSearchApiModel) UnsetWorkItemModifiedByIds()`
 
 UnsetWorkItemModifiedByIds ensures that no value is present for WorkItemModifiedByIds, not even an explicit nil
+### GetInquiryFilter
+
+`func (o *TestPlanTestPointsSearchApiModel) GetInquiryFilter() IFilter`
+
+GetInquiryFilter returns the InquiryFilter field if non-nil, zero value otherwise.
+
+### GetInquiryFilterOk
+
+`func (o *TestPlanTestPointsSearchApiModel) GetInquiryFilterOk() (*IFilter, bool)`
+
+GetInquiryFilterOk returns a tuple with the InquiryFilter field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInquiryFilter
+
+`func (o *TestPlanTestPointsSearchApiModel) SetInquiryFilter(v IFilter)`
+
+SetInquiryFilter sets InquiryFilter field to given value.
+
+### HasInquiryFilter
+
+`func (o *TestPlanTestPointsSearchApiModel) HasInquiryFilter() bool`
+
+HasInquiryFilter returns a boolean if a field has been set.
+
+### SetInquiryFilterNil
+
+`func (o *TestPlanTestPointsSearchApiModel) SetInquiryFilterNil(b bool)`
+
+ SetInquiryFilterNil sets the value for InquiryFilter to be an explicit nil
+
+### UnsetInquiryFilter
+`func (o *TestPlanTestPointsSearchApiModel) UnsetInquiryFilter()`
+
+UnsetInquiryFilter ensures that no value is present for InquiryFilter, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

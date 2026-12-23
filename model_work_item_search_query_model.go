@@ -33,6 +33,8 @@ type WorkItemSearchQueryModel struct {
 	IsDeleted NullableBool `json:"isDeleted,omitempty"`
 	// Collection of section identifiers
 	SectionIds []string `json:"sectionIds,omitempty"`
+	// Collection of namespace identifiers
+	NamespaceIds []string `json:"namespaceIds,omitempty"`
 	// Collection of identifiers of users who created work item
 	CreatedByIds []string `json:"createdByIds,omitempty"`
 	// Collection of identifiers of users who applied last modification to work item
@@ -67,6 +69,12 @@ type WorkItemSearchQueryModel struct {
 	Links NullableWorkItemLinkFilterModel `json:"links,omitempty"`
 	// Specifies work item filter by its external metadata
 	ExternalMetadata NullableWorkItemExternalMetadataFilterModel `json:"externalMetadata,omitempty"`
+	// External identifier of the work item
+	ExternalId NullableString `json:"externalId,omitempty"`
+	// Collection of work item parameter names to search for
+	ParameterNames []string `json:"parameterNames,omitempty"`
+	// Inquiry filter over work item
+	InquiryFilter NullableIFilter `json:"inquiryFilter,omitempty"`
 }
 
 // NewWorkItemSearchQueryModel instantiates a new WorkItemSearchQueryModel object
@@ -333,6 +341,39 @@ func (o *WorkItemSearchQueryModel) HasSectionIds() bool {
 // SetSectionIds gets a reference to the given []string and assigns it to the SectionIds field.
 func (o *WorkItemSearchQueryModel) SetSectionIds(v []string) {
 	o.SectionIds = v
+}
+
+// GetNamespaceIds returns the NamespaceIds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemSearchQueryModel) GetNamespaceIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.NamespaceIds
+}
+
+// GetNamespaceIdsOk returns a tuple with the NamespaceIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemSearchQueryModel) GetNamespaceIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.NamespaceIds) {
+		return nil, false
+	}
+	return o.NamespaceIds, true
+}
+
+// HasNamespaceIds returns a boolean if a field has been set.
+func (o *WorkItemSearchQueryModel) HasNamespaceIds() bool {
+	if o != nil && !IsNil(o.NamespaceIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetNamespaceIds gets a reference to the given []string and assigns it to the NamespaceIds field.
+func (o *WorkItemSearchQueryModel) SetNamespaceIds(v []string) {
+	o.NamespaceIds = v
 }
 
 // GetCreatedByIds returns the CreatedByIds field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -959,6 +1000,123 @@ func (o *WorkItemSearchQueryModel) UnsetExternalMetadata() {
 	o.ExternalMetadata.Unset()
 }
 
+// GetExternalId returns the ExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemSearchQueryModel) GetExternalId() string {
+	if o == nil || IsNil(o.ExternalId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalId.Get()
+}
+
+// GetExternalIdOk returns a tuple with the ExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemSearchQueryModel) GetExternalIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExternalId.Get(), o.ExternalId.IsSet()
+}
+
+// HasExternalId returns a boolean if a field has been set.
+func (o *WorkItemSearchQueryModel) HasExternalId() bool {
+	if o != nil && o.ExternalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalId gets a reference to the given NullableString and assigns it to the ExternalId field.
+func (o *WorkItemSearchQueryModel) SetExternalId(v string) {
+	o.ExternalId.Set(&v)
+}
+// SetExternalIdNil sets the value for ExternalId to be an explicit nil
+func (o *WorkItemSearchQueryModel) SetExternalIdNil() {
+	o.ExternalId.Set(nil)
+}
+
+// UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
+func (o *WorkItemSearchQueryModel) UnsetExternalId() {
+	o.ExternalId.Unset()
+}
+
+// GetParameterNames returns the ParameterNames field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemSearchQueryModel) GetParameterNames() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.ParameterNames
+}
+
+// GetParameterNamesOk returns a tuple with the ParameterNames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemSearchQueryModel) GetParameterNamesOk() ([]string, bool) {
+	if o == nil || IsNil(o.ParameterNames) {
+		return nil, false
+	}
+	return o.ParameterNames, true
+}
+
+// HasParameterNames returns a boolean if a field has been set.
+func (o *WorkItemSearchQueryModel) HasParameterNames() bool {
+	if o != nil && !IsNil(o.ParameterNames) {
+		return true
+	}
+
+	return false
+}
+
+// SetParameterNames gets a reference to the given []string and assigns it to the ParameterNames field.
+func (o *WorkItemSearchQueryModel) SetParameterNames(v []string) {
+	o.ParameterNames = v
+}
+
+// GetInquiryFilter returns the InquiryFilter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemSearchQueryModel) GetInquiryFilter() IFilter {
+	if o == nil || IsNil(o.InquiryFilter.Get()) {
+		var ret IFilter
+		return ret
+	}
+	return *o.InquiryFilter.Get()
+}
+
+// GetInquiryFilterOk returns a tuple with the InquiryFilter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemSearchQueryModel) GetInquiryFilterOk() (*IFilter, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InquiryFilter.Get(), o.InquiryFilter.IsSet()
+}
+
+// HasInquiryFilter returns a boolean if a field has been set.
+func (o *WorkItemSearchQueryModel) HasInquiryFilter() bool {
+	if o != nil && o.InquiryFilter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInquiryFilter gets a reference to the given NullableIFilter and assigns it to the InquiryFilter field.
+func (o *WorkItemSearchQueryModel) SetInquiryFilter(v IFilter) {
+	o.InquiryFilter.Set(&v)
+}
+// SetInquiryFilterNil sets the value for InquiryFilter to be an explicit nil
+func (o *WorkItemSearchQueryModel) SetInquiryFilterNil() {
+	o.InquiryFilter.Set(nil)
+}
+
+// UnsetInquiryFilter ensures that no value is present for InquiryFilter, not even an explicit nil
+func (o *WorkItemSearchQueryModel) UnsetInquiryFilter() {
+	o.InquiryFilter.Unset()
+}
+
 func (o WorkItemSearchQueryModel) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -989,6 +1147,9 @@ func (o WorkItemSearchQueryModel) ToMap() (map[string]interface{}, error) {
 	}
 	if o.SectionIds != nil {
 		toSerialize["sectionIds"] = o.SectionIds
+	}
+	if o.NamespaceIds != nil {
+		toSerialize["namespaceIds"] = o.NamespaceIds
 	}
 	if o.CreatedByIds != nil {
 		toSerialize["createdByIds"] = o.CreatedByIds
@@ -1040,6 +1201,15 @@ func (o WorkItemSearchQueryModel) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ExternalMetadata.IsSet() {
 		toSerialize["externalMetadata"] = o.ExternalMetadata.Get()
+	}
+	if o.ExternalId.IsSet() {
+		toSerialize["externalId"] = o.ExternalId.Get()
+	}
+	if o.ParameterNames != nil {
+		toSerialize["parameterNames"] = o.ParameterNames
+	}
+	if o.InquiryFilter.IsSet() {
+		toSerialize["inquiryFilter"] = o.InquiryFilter.Get()
 	}
 	return toSerialize, nil
 }

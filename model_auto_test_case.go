@@ -16,59 +16,60 @@ import (
 	"fmt"
 )
 
-// checks if the AutoTestCaseResult type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &AutoTestCaseResult{}
+// checks if the AutoTestCase type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &AutoTestCase{}
 
-// AutoTestCaseResult struct for AutoTestCaseResult
-type AutoTestCaseResult struct {
-	Id string `json:"id"`
+// AutoTestCase struct for AutoTestCase
+type AutoTestCase struct {
+	// Global ID of the auto test case
+	GlobalId int64 `json:"globalId"`
 }
 
-type _AutoTestCaseResult AutoTestCaseResult
+type _AutoTestCase AutoTestCase
 
-// NewAutoTestCaseResult instantiates a new AutoTestCaseResult object
+// NewAutoTestCase instantiates a new AutoTestCase object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAutoTestCaseResult(id string) *AutoTestCaseResult {
-	this := AutoTestCaseResult{}
-	this.Id = id
+func NewAutoTestCase(globalId int64) *AutoTestCase {
+	this := AutoTestCase{}
+	this.GlobalId = globalId
 	return &this
 }
 
-// NewAutoTestCaseResultWithDefaults instantiates a new AutoTestCaseResult object
+// NewAutoTestCaseWithDefaults instantiates a new AutoTestCase object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewAutoTestCaseResultWithDefaults() *AutoTestCaseResult {
-	this := AutoTestCaseResult{}
+func NewAutoTestCaseWithDefaults() *AutoTestCase {
+	this := AutoTestCase{}
 	return &this
 }
 
-// GetId returns the Id field value
-func (o *AutoTestCaseResult) GetId() string {
+// GetGlobalId returns the GlobalId field value
+func (o *AutoTestCase) GetGlobalId() int64 {
 	if o == nil {
-		var ret string
+		var ret int64
 		return ret
 	}
 
-	return o.Id
+	return o.GlobalId
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetGlobalIdOk returns a tuple with the GlobalId field value
 // and a boolean to check if the value has been set.
-func (o *AutoTestCaseResult) GetIdOk() (*string, bool) {
+func (o *AutoTestCase) GetGlobalIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Id, true
+	return &o.GlobalId, true
 }
 
-// SetId sets field value
-func (o *AutoTestCaseResult) SetId(v string) {
-	o.Id = v
+// SetGlobalId sets field value
+func (o *AutoTestCase) SetGlobalId(v int64) {
+	o.GlobalId = v
 }
 
-func (o AutoTestCaseResult) MarshalJSON() ([]byte, error) {
+func (o AutoTestCase) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -76,18 +77,18 @@ func (o AutoTestCaseResult) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o AutoTestCaseResult) ToMap() (map[string]interface{}, error) {
+func (o AutoTestCase) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["id"] = o.Id
+	toSerialize["globalId"] = o.GlobalId
 	return toSerialize, nil
 }
 
-func (o *AutoTestCaseResult) UnmarshalJSON(data []byte) (err error) {
+func (o *AutoTestCase) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"id",
+		"globalId",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -104,53 +105,53 @@ func (o *AutoTestCaseResult) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varAutoTestCaseResult := _AutoTestCaseResult{}
+	varAutoTestCase := _AutoTestCase{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAutoTestCaseResult)
+	err = decoder.Decode(&varAutoTestCase)
 
 	if err != nil {
 		return err
 	}
 
-	*o = AutoTestCaseResult(varAutoTestCaseResult)
+	*o = AutoTestCase(varAutoTestCase)
 
 	return err
 }
 
-type NullableAutoTestCaseResult struct {
-	value *AutoTestCaseResult
+type NullableAutoTestCase struct {
+	value *AutoTestCase
 	isSet bool
 }
 
-func (v NullableAutoTestCaseResult) Get() *AutoTestCaseResult {
+func (v NullableAutoTestCase) Get() *AutoTestCase {
 	return v.value
 }
 
-func (v *NullableAutoTestCaseResult) Set(val *AutoTestCaseResult) {
+func (v *NullableAutoTestCase) Set(val *AutoTestCase) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableAutoTestCaseResult) IsSet() bool {
+func (v NullableAutoTestCase) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableAutoTestCaseResult) Unset() {
+func (v *NullableAutoTestCase) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableAutoTestCaseResult(val *AutoTestCaseResult) *NullableAutoTestCaseResult {
-	return &NullableAutoTestCaseResult{value: val, isSet: true}
+func NewNullableAutoTestCase(val *AutoTestCase) *NullableAutoTestCase {
+	return &NullableAutoTestCase{value: val, isSet: true}
 }
 
-func (v NullableAutoTestCaseResult) MarshalJSON() ([]byte, error) {
+func (v NullableAutoTestCase) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableAutoTestCaseResult) UnmarshalJSON(src []byte) error {
+func (v *NullableAutoTestCase) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

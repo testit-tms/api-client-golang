@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Key** | Pointer to **interface{}** |  | [optional] 
+**Key** | **interface{}** |  | 
 **Size** | **int32** |  | 
 **WorkItems** | [**[]WorkItemShortModel**](WorkItemShortModel.md) |  | 
 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewWorkItemGroupModel
 
-`func NewWorkItemGroupModel(size int32, workItems []WorkItemShortModel, ) *WorkItemGroupModel`
+`func NewWorkItemGroupModel(key interface{}, size int32, workItems []WorkItemShortModel, ) *WorkItemGroupModel`
 
 NewWorkItemGroupModel instantiates a new WorkItemGroupModel object
 This constructor will assign default values to properties that have it defined,
@@ -46,11 +46,6 @@ and a boolean to check if the value has been set.
 
 SetKey sets Key field to given value.
 
-### HasKey
-
-`func (o *WorkItemGroupModel) HasKey() bool`
-
-HasKey returns a boolean if a field has been set.
 
 ### SetKeyNil
 

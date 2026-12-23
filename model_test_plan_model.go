@@ -38,6 +38,9 @@ type TestPlanModel struct {
 	Id string `json:"id"`
 	LockedById NullableString `json:"lockedById,omitempty"`
 	Tags []TagModel `json:"tags,omitempty"`
+	Url NullableString `json:"url,omitempty"`
+	// Null does not change the setting, false disables the linking
+	BindDefectsToExternalIssueEnabled NullableBool `json:"bindDefectsToExternalIssueEnabled,omitempty"`
 	Name string `json:"name"`
 	// Used for analytics
 	StartDate NullableTime `json:"startDate,omitempty"`
@@ -525,6 +528,90 @@ func (o *TestPlanModel) SetTags(v []TagModel) {
 	o.Tags = v
 }
 
+// GetUrl returns the Url field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TestPlanModel) GetUrl() string {
+	if o == nil || IsNil(o.Url.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Url.Get()
+}
+
+// GetUrlOk returns a tuple with the Url field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TestPlanModel) GetUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Url.Get(), o.Url.IsSet()
+}
+
+// HasUrl returns a boolean if a field has been set.
+func (o *TestPlanModel) HasUrl() bool {
+	if o != nil && o.Url.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUrl gets a reference to the given NullableString and assigns it to the Url field.
+func (o *TestPlanModel) SetUrl(v string) {
+	o.Url.Set(&v)
+}
+// SetUrlNil sets the value for Url to be an explicit nil
+func (o *TestPlanModel) SetUrlNil() {
+	o.Url.Set(nil)
+}
+
+// UnsetUrl ensures that no value is present for Url, not even an explicit nil
+func (o *TestPlanModel) UnsetUrl() {
+	o.Url.Unset()
+}
+
+// GetBindDefectsToExternalIssueEnabled returns the BindDefectsToExternalIssueEnabled field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TestPlanModel) GetBindDefectsToExternalIssueEnabled() bool {
+	if o == nil || IsNil(o.BindDefectsToExternalIssueEnabled.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.BindDefectsToExternalIssueEnabled.Get()
+}
+
+// GetBindDefectsToExternalIssueEnabledOk returns a tuple with the BindDefectsToExternalIssueEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TestPlanModel) GetBindDefectsToExternalIssueEnabledOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BindDefectsToExternalIssueEnabled.Get(), o.BindDefectsToExternalIssueEnabled.IsSet()
+}
+
+// HasBindDefectsToExternalIssueEnabled returns a boolean if a field has been set.
+func (o *TestPlanModel) HasBindDefectsToExternalIssueEnabled() bool {
+	if o != nil && o.BindDefectsToExternalIssueEnabled.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBindDefectsToExternalIssueEnabled gets a reference to the given NullableBool and assigns it to the BindDefectsToExternalIssueEnabled field.
+func (o *TestPlanModel) SetBindDefectsToExternalIssueEnabled(v bool) {
+	o.BindDefectsToExternalIssueEnabled.Set(&v)
+}
+// SetBindDefectsToExternalIssueEnabledNil sets the value for BindDefectsToExternalIssueEnabled to be an explicit nil
+func (o *TestPlanModel) SetBindDefectsToExternalIssueEnabledNil() {
+	o.BindDefectsToExternalIssueEnabled.Set(nil)
+}
+
+// UnsetBindDefectsToExternalIssueEnabled ensures that no value is present for BindDefectsToExternalIssueEnabled, not even an explicit nil
+func (o *TestPlanModel) UnsetBindDefectsToExternalIssueEnabled() {
+	o.BindDefectsToExternalIssueEnabled.Unset()
+}
+
 // GetName returns the Name field value
 func (o *TestPlanModel) GetName() string {
 	if o == nil {
@@ -887,6 +974,12 @@ func (o TestPlanModel) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
+	}
+	if o.Url.IsSet() {
+		toSerialize["url"] = o.Url.Get()
+	}
+	if o.BindDefectsToExternalIssueEnabled.IsSet() {
+		toSerialize["bindDefectsToExternalIssueEnabled"] = o.BindDefectsToExternalIssueEnabled.Get()
 	}
 	toSerialize["name"] = o.Name
 	if o.StartDate.IsSet() {

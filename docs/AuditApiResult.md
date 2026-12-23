@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UserId** | **string** |  | 
-**UserName** | Pointer to **NullableString** |  | [optional] 
-**DateTime** | **time.Time** |  | 
+**UserId** | **string** | Identifier of the user. | 
+**UserName** | Pointer to **NullableString** | Name of the user. Absent when the user is not found. | [optional] 
+**DateTime** | **time.Time** | Date and time of the audit entry. | 
 
 ## Methods
 

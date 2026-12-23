@@ -154,7 +154,7 @@ Name | Type | Description  | Notes
 
 ## ApiV2ParametersGroupsGet
 
-> []ParameterGroupApiResult ApiV2ParametersGroupsGet(ctx).ParameterKeyIds(parameterKeyIds).Name(name).IsDeleted(isDeleted).ProjectIds(projectIds).Skip(skip).Take(take).OrderBy(orderBy).SearchField(searchField).SearchValue(searchValue).Execute()
+> []ParameterGroupApiResult ApiV2ParametersGroupsGet(ctx).WorkItemParameterIds(workItemParameterIds).Name(name).IsDeleted(isDeleted).ProjectIds(projectIds).Skip(skip).Take(take).OrderBy(orderBy).SearchField(searchField).SearchValue(searchValue).Execute()
 
 Get parameters as group
 
@@ -173,7 +173,7 @@ import (
 )
 
 func main() {
-	parameterKeyIds := []string{"Inner_example"} // []string |  (optional)
+	workItemParameterIds := []string{"Inner_example"} // []string |  (optional)
 	name := "name_example" // string |  (optional)
 	isDeleted := true // bool |  (optional)
 	projectIds := []*string{"Inner_example"} // []*string |  (optional)
@@ -185,7 +185,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ParametersAPI.ApiV2ParametersGroupsGet(context.Background()).ParameterKeyIds(parameterKeyIds).Name(name).IsDeleted(isDeleted).ProjectIds(projectIds).Skip(skip).Take(take).OrderBy(orderBy).SearchField(searchField).SearchValue(searchValue).Execute()
+	resp, r, err := apiClient.ParametersAPI.ApiV2ParametersGroupsGet(context.Background()).WorkItemParameterIds(workItemParameterIds).Name(name).IsDeleted(isDeleted).ProjectIds(projectIds).Skip(skip).Take(take).OrderBy(orderBy).SearchField(searchField).SearchValue(searchValue).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ParametersAPI.ApiV2ParametersGroupsGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -206,7 +206,7 @@ Other parameters are passed through a pointer to a apiApiV2ParametersGroupsGetRe
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **parameterKeyIds** | **[]string** |  | 
+ **workItemParameterIds** | **[]string** |  | 
  **name** | **string** |  | 
  **isDeleted** | **bool** |  | 
  **projectIds** | **[]string** |  | 

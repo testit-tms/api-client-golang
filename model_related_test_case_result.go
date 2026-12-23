@@ -16,37 +16,36 @@ import (
 	"fmt"
 )
 
-// checks if the AssignAutoTestCaseIdApiModel type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &AssignAutoTestCaseIdApiModel{}
+// checks if the RelatedTestCaseResult type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &RelatedTestCaseResult{}
 
-// AssignAutoTestCaseIdApiModel struct for AssignAutoTestCaseIdApiModel
-type AssignAutoTestCaseIdApiModel struct {
-	// Unique ID of the automated test case
+// RelatedTestCaseResult struct for RelatedTestCaseResult
+type RelatedTestCaseResult struct {
 	Id string `json:"id"`
 }
 
-type _AssignAutoTestCaseIdApiModel AssignAutoTestCaseIdApiModel
+type _RelatedTestCaseResult RelatedTestCaseResult
 
-// NewAssignAutoTestCaseIdApiModel instantiates a new AssignAutoTestCaseIdApiModel object
+// NewRelatedTestCaseResult instantiates a new RelatedTestCaseResult object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAssignAutoTestCaseIdApiModel(id string) *AssignAutoTestCaseIdApiModel {
-	this := AssignAutoTestCaseIdApiModel{}
+func NewRelatedTestCaseResult(id string) *RelatedTestCaseResult {
+	this := RelatedTestCaseResult{}
 	this.Id = id
 	return &this
 }
 
-// NewAssignAutoTestCaseIdApiModelWithDefaults instantiates a new AssignAutoTestCaseIdApiModel object
+// NewRelatedTestCaseResultWithDefaults instantiates a new RelatedTestCaseResult object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewAssignAutoTestCaseIdApiModelWithDefaults() *AssignAutoTestCaseIdApiModel {
-	this := AssignAutoTestCaseIdApiModel{}
+func NewRelatedTestCaseResultWithDefaults() *RelatedTestCaseResult {
+	this := RelatedTestCaseResult{}
 	return &this
 }
 
 // GetId returns the Id field value
-func (o *AssignAutoTestCaseIdApiModel) GetId() string {
+func (o *RelatedTestCaseResult) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -57,7 +56,7 @@ func (o *AssignAutoTestCaseIdApiModel) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *AssignAutoTestCaseIdApiModel) GetIdOk() (*string, bool) {
+func (o *RelatedTestCaseResult) GetIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,11 +64,11 @@ func (o *AssignAutoTestCaseIdApiModel) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value
-func (o *AssignAutoTestCaseIdApiModel) SetId(v string) {
+func (o *RelatedTestCaseResult) SetId(v string) {
 	o.Id = v
 }
 
-func (o AssignAutoTestCaseIdApiModel) MarshalJSON() ([]byte, error) {
+func (o RelatedTestCaseResult) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -77,13 +76,13 @@ func (o AssignAutoTestCaseIdApiModel) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o AssignAutoTestCaseIdApiModel) ToMap() (map[string]interface{}, error) {
+func (o RelatedTestCaseResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	return toSerialize, nil
 }
 
-func (o *AssignAutoTestCaseIdApiModel) UnmarshalJSON(data []byte) (err error) {
+func (o *RelatedTestCaseResult) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -105,53 +104,53 @@ func (o *AssignAutoTestCaseIdApiModel) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varAssignAutoTestCaseIdApiModel := _AssignAutoTestCaseIdApiModel{}
+	varRelatedTestCaseResult := _RelatedTestCaseResult{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAssignAutoTestCaseIdApiModel)
+	err = decoder.Decode(&varRelatedTestCaseResult)
 
 	if err != nil {
 		return err
 	}
 
-	*o = AssignAutoTestCaseIdApiModel(varAssignAutoTestCaseIdApiModel)
+	*o = RelatedTestCaseResult(varRelatedTestCaseResult)
 
 	return err
 }
 
-type NullableAssignAutoTestCaseIdApiModel struct {
-	value *AssignAutoTestCaseIdApiModel
+type NullableRelatedTestCaseResult struct {
+	value *RelatedTestCaseResult
 	isSet bool
 }
 
-func (v NullableAssignAutoTestCaseIdApiModel) Get() *AssignAutoTestCaseIdApiModel {
+func (v NullableRelatedTestCaseResult) Get() *RelatedTestCaseResult {
 	return v.value
 }
 
-func (v *NullableAssignAutoTestCaseIdApiModel) Set(val *AssignAutoTestCaseIdApiModel) {
+func (v *NullableRelatedTestCaseResult) Set(val *RelatedTestCaseResult) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableAssignAutoTestCaseIdApiModel) IsSet() bool {
+func (v NullableRelatedTestCaseResult) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableAssignAutoTestCaseIdApiModel) Unset() {
+func (v *NullableRelatedTestCaseResult) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableAssignAutoTestCaseIdApiModel(val *AssignAutoTestCaseIdApiModel) *NullableAssignAutoTestCaseIdApiModel {
-	return &NullableAssignAutoTestCaseIdApiModel{value: val, isSet: true}
+func NewNullableRelatedTestCaseResult(val *RelatedTestCaseResult) *NullableRelatedTestCaseResult {
+	return &NullableRelatedTestCaseResult{value: val, isSet: true}
 }
 
-func (v NullableAssignAutoTestCaseIdApiModel) MarshalJSON() ([]byte, error) {
+func (v NullableRelatedTestCaseResult) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableAssignAutoTestCaseIdApiModel) UnmarshalJSON(src []byte) error {
+func (v *NullableRelatedTestCaseResult) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

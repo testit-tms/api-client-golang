@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | Pointer to **interface{}** |  | [optional] 
+**Value** | **interface{}** |  | 
 **Path** | Pointer to **NullableString** |  | [optional] 
 **Op** | Pointer to **NullableString** |  | [optional] 
 **From** | Pointer to **NullableString** |  | [optional] 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewOperation
 
-`func NewOperation() *Operation`
+`func NewOperation(value interface{}, ) *Operation`
 
 NewOperation instantiates a new Operation object
 This constructor will assign default values to properties that have it defined,
@@ -47,11 +47,6 @@ and a boolean to check if the value has been set.
 
 SetValue sets Value field to given value.
 
-### HasValue
-
-`func (o *Operation) HasValue() bool`
-
-HasValue returns a boolean if a field has been set.
 
 ### SetValueNil
 

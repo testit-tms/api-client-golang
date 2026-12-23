@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **WorkItem** | Pointer to [**NullableSharedStepModel**](SharedStepModel.md) | Nested shared steps are allowed | [optional] 
+**Steps** | Pointer to [**[]StepModel**](StepModel.md) | Filled for auto test cases from the linked autotest | [optional] 
 **Id** | **string** |  | 
 **Action** | Pointer to **NullableString** |  | [optional] 
 **Expected** | Pointer to **NullableString** |  | [optional] 
@@ -66,6 +67,41 @@ HasWorkItem returns a boolean if a field has been set.
 `func (o *StepModel) UnsetWorkItem()`
 
 UnsetWorkItem ensures that no value is present for WorkItem, not even an explicit nil
+### GetSteps
+
+`func (o *StepModel) GetSteps() []StepModel`
+
+GetSteps returns the Steps field if non-nil, zero value otherwise.
+
+### GetStepsOk
+
+`func (o *StepModel) GetStepsOk() (*[]StepModel, bool)`
+
+GetStepsOk returns a tuple with the Steps field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSteps
+
+`func (o *StepModel) SetSteps(v []StepModel)`
+
+SetSteps sets Steps field to given value.
+
+### HasSteps
+
+`func (o *StepModel) HasSteps() bool`
+
+HasSteps returns a boolean if a field has been set.
+
+### SetStepsNil
+
+`func (o *StepModel) SetStepsNil(b bool)`
+
+ SetStepsNil sets the value for Steps to be an explicit nil
+
+### UnsetSteps
+`func (o *StepModel) UnsetSteps()`
+
+UnsetSteps ensures that no value is present for Steps, not even an explicit nil
 ### GetId
 
 `func (o *StepModel) GetId() string`

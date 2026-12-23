@@ -46,6 +46,10 @@ type UpdateTestPlanApiModel struct {
 	Attributes map[string]interface{} `json:"attributes,omitempty"`
 	// Test plan tag names collection
 	Tags []TagApiModel `json:"tags,omitempty"`
+	// Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them.
+	Url NullableString `json:"url,omitempty"`
+	// Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.
+	BindDefectsToExternalIssueEnabled NullableBool `json:"bindDefectsToExternalIssueEnabled,omitempty"`
 }
 
 type _UpdateTestPlanApiModel UpdateTestPlanApiModel
@@ -502,6 +506,90 @@ func (o *UpdateTestPlanApiModel) SetTags(v []TagApiModel) {
 	o.Tags = v
 }
 
+// GetUrl returns the Url field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateTestPlanApiModel) GetUrl() string {
+	if o == nil || IsNil(o.Url.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Url.Get()
+}
+
+// GetUrlOk returns a tuple with the Url field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateTestPlanApiModel) GetUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Url.Get(), o.Url.IsSet()
+}
+
+// HasUrl returns a boolean if a field has been set.
+func (o *UpdateTestPlanApiModel) HasUrl() bool {
+	if o != nil && o.Url.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUrl gets a reference to the given NullableString and assigns it to the Url field.
+func (o *UpdateTestPlanApiModel) SetUrl(v string) {
+	o.Url.Set(&v)
+}
+// SetUrlNil sets the value for Url to be an explicit nil
+func (o *UpdateTestPlanApiModel) SetUrlNil() {
+	o.Url.Set(nil)
+}
+
+// UnsetUrl ensures that no value is present for Url, not even an explicit nil
+func (o *UpdateTestPlanApiModel) UnsetUrl() {
+	o.Url.Unset()
+}
+
+// GetBindDefectsToExternalIssueEnabled returns the BindDefectsToExternalIssueEnabled field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateTestPlanApiModel) GetBindDefectsToExternalIssueEnabled() bool {
+	if o == nil || IsNil(o.BindDefectsToExternalIssueEnabled.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.BindDefectsToExternalIssueEnabled.Get()
+}
+
+// GetBindDefectsToExternalIssueEnabledOk returns a tuple with the BindDefectsToExternalIssueEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateTestPlanApiModel) GetBindDefectsToExternalIssueEnabledOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BindDefectsToExternalIssueEnabled.Get(), o.BindDefectsToExternalIssueEnabled.IsSet()
+}
+
+// HasBindDefectsToExternalIssueEnabled returns a boolean if a field has been set.
+func (o *UpdateTestPlanApiModel) HasBindDefectsToExternalIssueEnabled() bool {
+	if o != nil && o.BindDefectsToExternalIssueEnabled.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBindDefectsToExternalIssueEnabled gets a reference to the given NullableBool and assigns it to the BindDefectsToExternalIssueEnabled field.
+func (o *UpdateTestPlanApiModel) SetBindDefectsToExternalIssueEnabled(v bool) {
+	o.BindDefectsToExternalIssueEnabled.Set(&v)
+}
+// SetBindDefectsToExternalIssueEnabledNil sets the value for BindDefectsToExternalIssueEnabled to be an explicit nil
+func (o *UpdateTestPlanApiModel) SetBindDefectsToExternalIssueEnabledNil() {
+	o.BindDefectsToExternalIssueEnabled.Set(nil)
+}
+
+// UnsetBindDefectsToExternalIssueEnabled ensures that no value is present for BindDefectsToExternalIssueEnabled, not even an explicit nil
+func (o *UpdateTestPlanApiModel) UnsetBindDefectsToExternalIssueEnabled() {
+	o.BindDefectsToExternalIssueEnabled.Unset()
+}
+
 func (o UpdateTestPlanApiModel) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -541,6 +629,12 @@ func (o UpdateTestPlanApiModel) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
+	}
+	if o.Url.IsSet() {
+		toSerialize["url"] = o.Url.Get()
+	}
+	if o.BindDefectsToExternalIssueEnabled.IsSet() {
+		toSerialize["bindDefectsToExternalIssueEnabled"] = o.BindDefectsToExternalIssueEnabled.Get()
 	}
 	return toSerialize, nil
 }

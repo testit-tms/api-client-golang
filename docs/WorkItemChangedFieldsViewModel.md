@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **VersionNumber** | [**Int32ChangedFieldViewModel**](Int32ChangedFieldViewModel.md) |  | 
 **EntityTypeName** | [**StringChangedFieldViewModel**](StringChangedFieldViewModel.md) |  | 
 **ParentId** | [**GuidNullableChangedFieldViewModel**](GuidNullableChangedFieldViewModel.md) |  | 
+**RelatedWorkItems** | Pointer to [**NullableRelatedWorkItemChangeViewModelArrayChangedFieldViewModel**](RelatedWorkItemChangeViewModelArrayChangedFieldViewModel.md) |  | [optional] 
 
 ## Methods
 
@@ -495,6 +496,41 @@ and a boolean to check if the value has been set.
 SetParentId sets ParentId field to given value.
 
 
+### GetRelatedWorkItems
+
+`func (o *WorkItemChangedFieldsViewModel) GetRelatedWorkItems() RelatedWorkItemChangeViewModelArrayChangedFieldViewModel`
+
+GetRelatedWorkItems returns the RelatedWorkItems field if non-nil, zero value otherwise.
+
+### GetRelatedWorkItemsOk
+
+`func (o *WorkItemChangedFieldsViewModel) GetRelatedWorkItemsOk() (*RelatedWorkItemChangeViewModelArrayChangedFieldViewModel, bool)`
+
+GetRelatedWorkItemsOk returns a tuple with the RelatedWorkItems field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRelatedWorkItems
+
+`func (o *WorkItemChangedFieldsViewModel) SetRelatedWorkItems(v RelatedWorkItemChangeViewModelArrayChangedFieldViewModel)`
+
+SetRelatedWorkItems sets RelatedWorkItems field to given value.
+
+### HasRelatedWorkItems
+
+`func (o *WorkItemChangedFieldsViewModel) HasRelatedWorkItems() bool`
+
+HasRelatedWorkItems returns a boolean if a field has been set.
+
+### SetRelatedWorkItemsNil
+
+`func (o *WorkItemChangedFieldsViewModel) SetRelatedWorkItemsNil(b bool)`
+
+ SetRelatedWorkItemsNil sets the value for RelatedWorkItems to be an explicit nil
+
+### UnsetRelatedWorkItems
+`func (o *WorkItemChangedFieldsViewModel) UnsetRelatedWorkItems()`
+
+UnsetRelatedWorkItems ensures that no value is present for RelatedWorkItems, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

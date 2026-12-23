@@ -42,6 +42,10 @@ type CreateTestPlanApiModel struct {
 	HasAutomaticDurationTimer NullableBool `json:"hasAutomaticDurationTimer,omitempty"`
 	// Key value pair of test plan custom attributes
 	Attributes map[string]interface{} `json:"attributes"`
+	// Url of the task-tracker issue linked to the test plan. Null creates the test plan without a link.
+	Url NullableString `json:"url,omitempty"`
+	// Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.
+	BindDefectsToExternalIssueEnabled NullableBool `json:"bindDefectsToExternalIssueEnabled,omitempty"`
 	TestSuite NullableTestSuiteTestPlanApiModel `json:"testSuite,omitempty"`
 }
 
@@ -424,6 +428,90 @@ func (o *CreateTestPlanApiModel) SetAttributes(v map[string]interface{}) {
 	o.Attributes = v
 }
 
+// GetUrl returns the Url field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTestPlanApiModel) GetUrl() string {
+	if o == nil || IsNil(o.Url.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Url.Get()
+}
+
+// GetUrlOk returns a tuple with the Url field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTestPlanApiModel) GetUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Url.Get(), o.Url.IsSet()
+}
+
+// HasUrl returns a boolean if a field has been set.
+func (o *CreateTestPlanApiModel) HasUrl() bool {
+	if o != nil && o.Url.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUrl gets a reference to the given NullableString and assigns it to the Url field.
+func (o *CreateTestPlanApiModel) SetUrl(v string) {
+	o.Url.Set(&v)
+}
+// SetUrlNil sets the value for Url to be an explicit nil
+func (o *CreateTestPlanApiModel) SetUrlNil() {
+	o.Url.Set(nil)
+}
+
+// UnsetUrl ensures that no value is present for Url, not even an explicit nil
+func (o *CreateTestPlanApiModel) UnsetUrl() {
+	o.Url.Unset()
+}
+
+// GetBindDefectsToExternalIssueEnabled returns the BindDefectsToExternalIssueEnabled field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTestPlanApiModel) GetBindDefectsToExternalIssueEnabled() bool {
+	if o == nil || IsNil(o.BindDefectsToExternalIssueEnabled.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.BindDefectsToExternalIssueEnabled.Get()
+}
+
+// GetBindDefectsToExternalIssueEnabledOk returns a tuple with the BindDefectsToExternalIssueEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTestPlanApiModel) GetBindDefectsToExternalIssueEnabledOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BindDefectsToExternalIssueEnabled.Get(), o.BindDefectsToExternalIssueEnabled.IsSet()
+}
+
+// HasBindDefectsToExternalIssueEnabled returns a boolean if a field has been set.
+func (o *CreateTestPlanApiModel) HasBindDefectsToExternalIssueEnabled() bool {
+	if o != nil && o.BindDefectsToExternalIssueEnabled.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBindDefectsToExternalIssueEnabled gets a reference to the given NullableBool and assigns it to the BindDefectsToExternalIssueEnabled field.
+func (o *CreateTestPlanApiModel) SetBindDefectsToExternalIssueEnabled(v bool) {
+	o.BindDefectsToExternalIssueEnabled.Set(&v)
+}
+// SetBindDefectsToExternalIssueEnabledNil sets the value for BindDefectsToExternalIssueEnabled to be an explicit nil
+func (o *CreateTestPlanApiModel) SetBindDefectsToExternalIssueEnabledNil() {
+	o.BindDefectsToExternalIssueEnabled.Set(nil)
+}
+
+// UnsetBindDefectsToExternalIssueEnabled ensures that no value is present for BindDefectsToExternalIssueEnabled, not even an explicit nil
+func (o *CreateTestPlanApiModel) UnsetBindDefectsToExternalIssueEnabled() {
+	o.BindDefectsToExternalIssueEnabled.Unset()
+}
+
 // GetTestSuite returns the TestSuite field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateTestPlanApiModel) GetTestSuite() TestSuiteTestPlanApiModel {
 	if o == nil || IsNil(o.TestSuite.Get()) {
@@ -500,6 +588,12 @@ func (o CreateTestPlanApiModel) ToMap() (map[string]interface{}, error) {
 		toSerialize["hasAutomaticDurationTimer"] = o.HasAutomaticDurationTimer.Get()
 	}
 	toSerialize["attributes"] = o.Attributes
+	if o.Url.IsSet() {
+		toSerialize["url"] = o.Url.Get()
+	}
+	if o.BindDefectsToExternalIssueEnabled.IsSet() {
+		toSerialize["bindDefectsToExternalIssueEnabled"] = o.BindDefectsToExternalIssueEnabled.Get()
+	}
 	if o.TestSuite.IsSet() {
 		toSerialize["testSuite"] = o.TestSuite.Get()
 	}

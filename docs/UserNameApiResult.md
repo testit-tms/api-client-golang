@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** |  | 
-**Name** | Pointer to **NullableString** |  | [optional] 
+**Id** | **string** | Identifier of the user. | 
+**Name** | Pointer to **NullableString** | Name of the user. Absent when the user is not found. | [optional] 
 
 ## Methods
 

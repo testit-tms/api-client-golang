@@ -51,6 +51,10 @@ type WorkItemApiResult struct {
 	// Priority level of the work item
 	Priority WorkItemPriorityApiModel `json:"priority"`
 	IsAutomated bool `json:"isAutomated"`
+	// Indicates whether the work item has related manual tests with changes awaiting approval. Computed for auto test cases only; null for other work item types.
+	MustBeApproved NullableBool `json:"mustBeApproved,omitempty"`
+	// External identifier of the work item from external systems
+	ExternalId NullableString `json:"externalId,omitempty"`
 	// Set of custom attributes associated with the work item
 	Attributes map[string]interface{} `json:"attributes"`
 	// Set of tags applied to the work item
@@ -69,6 +73,10 @@ type WorkItemApiResult struct {
 	Iterations []IterationModel `json:"iterations"`
 	// Automated tests associated with the work item
 	AutoTests []AutoTestModel `json:"autoTests"`
+	// Set of related test cases linked to the work item. If the current work item is manual test case, the field contains related auto test cases. If the current work item is auto test case, the field contains related manual test cases.
+	RelatedWorkItems []RelatedTestCaseApiModel `json:"relatedWorkItems"`
+	// Test pyramid layer of the work item
+	Layer NullableWorkItemLayerApiResult `json:"layer,omitempty"`
 	// Files attached to the work item
 	Attachments []AttachmentModel `json:"attachments"`
 	// Set of links related to the work item
@@ -87,6 +95,8 @@ type WorkItemApiResult struct {
 	ModifiedById NullableString `json:"modifiedById,omitempty"`
 	// Indicates whether the work item is marked as deleted
 	IsDeleted bool `json:"isDeleted"`
+	// Full namespace of the work item
+	Namespace NullableString `json:"namespace,omitempty"`
 }
 
 type _WorkItemApiResult WorkItemApiResult
@@ -95,7 +105,7 @@ type _WorkItemApiResult WorkItemApiResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkItemApiResult(id string, globalId int64, versionId string, versionNumber int32, projectId string, sectionId string, name string, sourceType WorkItemSourceTypeApiModel, entityTypeName WorkItemEntityTypeApiModel, duration int32, medianDuration int64, state WorkItemStateApiModel, priority WorkItemPriorityApiModel, isAutomated bool, attributes map[string]interface{}, tags []TagModel, sectionPreconditionSteps []StepModel, sectionPostconditionSteps []StepModel, preconditionSteps []StepModel, steps []StepModel, postconditionSteps []StepModel, iterations []IterationModel, autoTests []AutoTestModel, attachments []AttachmentModel, links []LinkModel, externalIssues []ExternalIssueApiResult, parameters []WorkItemParameterKeyApiResult, createdDate time.Time, createdById string, isDeleted bool) *WorkItemApiResult {
+func NewWorkItemApiResult(id string, globalId int64, versionId string, versionNumber int32, projectId string, sectionId string, name string, sourceType WorkItemSourceTypeApiModel, entityTypeName WorkItemEntityTypeApiModel, duration int32, medianDuration int64, state WorkItemStateApiModel, priority WorkItemPriorityApiModel, isAutomated bool, attributes map[string]interface{}, tags []TagModel, sectionPreconditionSteps []StepModel, sectionPostconditionSteps []StepModel, preconditionSteps []StepModel, steps []StepModel, postconditionSteps []StepModel, iterations []IterationModel, autoTests []AutoTestModel, relatedWorkItems []RelatedTestCaseApiModel, attachments []AttachmentModel, links []LinkModel, externalIssues []ExternalIssueApiResult, parameters []WorkItemParameterKeyApiResult, createdDate time.Time, createdById string, isDeleted bool) *WorkItemApiResult {
 	this := WorkItemApiResult{}
 	this.Id = id
 	this.GlobalId = globalId
@@ -120,6 +130,7 @@ func NewWorkItemApiResult(id string, globalId int64, versionId string, versionNu
 	this.PostconditionSteps = postconditionSteps
 	this.Iterations = iterations
 	this.AutoTests = autoTests
+	this.RelatedWorkItems = relatedWorkItems
 	this.Attachments = attachments
 	this.Links = links
 	this.ExternalIssues = externalIssues
@@ -516,6 +527,90 @@ func (o *WorkItemApiResult) SetIsAutomated(v bool) {
 	o.IsAutomated = v
 }
 
+// GetMustBeApproved returns the MustBeApproved field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemApiResult) GetMustBeApproved() bool {
+	if o == nil || IsNil(o.MustBeApproved.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.MustBeApproved.Get()
+}
+
+// GetMustBeApprovedOk returns a tuple with the MustBeApproved field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemApiResult) GetMustBeApprovedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MustBeApproved.Get(), o.MustBeApproved.IsSet()
+}
+
+// HasMustBeApproved returns a boolean if a field has been set.
+func (o *WorkItemApiResult) HasMustBeApproved() bool {
+	if o != nil && o.MustBeApproved.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMustBeApproved gets a reference to the given NullableBool and assigns it to the MustBeApproved field.
+func (o *WorkItemApiResult) SetMustBeApproved(v bool) {
+	o.MustBeApproved.Set(&v)
+}
+// SetMustBeApprovedNil sets the value for MustBeApproved to be an explicit nil
+func (o *WorkItemApiResult) SetMustBeApprovedNil() {
+	o.MustBeApproved.Set(nil)
+}
+
+// UnsetMustBeApproved ensures that no value is present for MustBeApproved, not even an explicit nil
+func (o *WorkItemApiResult) UnsetMustBeApproved() {
+	o.MustBeApproved.Unset()
+}
+
+// GetExternalId returns the ExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemApiResult) GetExternalId() string {
+	if o == nil || IsNil(o.ExternalId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalId.Get()
+}
+
+// GetExternalIdOk returns a tuple with the ExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemApiResult) GetExternalIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExternalId.Get(), o.ExternalId.IsSet()
+}
+
+// HasExternalId returns a boolean if a field has been set.
+func (o *WorkItemApiResult) HasExternalId() bool {
+	if o != nil && o.ExternalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalId gets a reference to the given NullableString and assigns it to the ExternalId field.
+func (o *WorkItemApiResult) SetExternalId(v string) {
+	o.ExternalId.Set(&v)
+}
+// SetExternalIdNil sets the value for ExternalId to be an explicit nil
+func (o *WorkItemApiResult) SetExternalIdNil() {
+	o.ExternalId.Set(nil)
+}
+
+// UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
+func (o *WorkItemApiResult) UnsetExternalId() {
+	o.ExternalId.Unset()
+}
+
 // GetAttributes returns the Attributes field value
 func (o *WorkItemApiResult) GetAttributes() map[string]interface{} {
 	if o == nil {
@@ -730,6 +825,72 @@ func (o *WorkItemApiResult) GetAutoTestsOk() ([]AutoTestModel, bool) {
 // SetAutoTests sets field value
 func (o *WorkItemApiResult) SetAutoTests(v []AutoTestModel) {
 	o.AutoTests = v
+}
+
+// GetRelatedWorkItems returns the RelatedWorkItems field value
+func (o *WorkItemApiResult) GetRelatedWorkItems() []RelatedTestCaseApiModel {
+	if o == nil {
+		var ret []RelatedTestCaseApiModel
+		return ret
+	}
+
+	return o.RelatedWorkItems
+}
+
+// GetRelatedWorkItemsOk returns a tuple with the RelatedWorkItems field value
+// and a boolean to check if the value has been set.
+func (o *WorkItemApiResult) GetRelatedWorkItemsOk() ([]RelatedTestCaseApiModel, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RelatedWorkItems, true
+}
+
+// SetRelatedWorkItems sets field value
+func (o *WorkItemApiResult) SetRelatedWorkItems(v []RelatedTestCaseApiModel) {
+	o.RelatedWorkItems = v
+}
+
+// GetLayer returns the Layer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemApiResult) GetLayer() WorkItemLayerApiResult {
+	if o == nil || IsNil(o.Layer.Get()) {
+		var ret WorkItemLayerApiResult
+		return ret
+	}
+	return *o.Layer.Get()
+}
+
+// GetLayerOk returns a tuple with the Layer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemApiResult) GetLayerOk() (*WorkItemLayerApiResult, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Layer.Get(), o.Layer.IsSet()
+}
+
+// HasLayer returns a boolean if a field has been set.
+func (o *WorkItemApiResult) HasLayer() bool {
+	if o != nil && o.Layer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLayer gets a reference to the given NullableWorkItemLayerApiResult and assigns it to the Layer field.
+func (o *WorkItemApiResult) SetLayer(v WorkItemLayerApiResult) {
+	o.Layer.Set(&v)
+}
+// SetLayerNil sets the value for Layer to be an explicit nil
+func (o *WorkItemApiResult) SetLayerNil() {
+	o.Layer.Set(nil)
+}
+
+// UnsetLayer ensures that no value is present for Layer, not even an explicit nil
+func (o *WorkItemApiResult) UnsetLayer() {
+	o.Layer.Unset()
 }
 
 // GetAttachments returns the Attachments field value
@@ -984,6 +1145,48 @@ func (o *WorkItemApiResult) SetIsDeleted(v bool) {
 	o.IsDeleted = v
 }
 
+// GetNamespace returns the Namespace field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemApiResult) GetNamespace() string {
+	if o == nil || IsNil(o.Namespace.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Namespace.Get()
+}
+
+// GetNamespaceOk returns a tuple with the Namespace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemApiResult) GetNamespaceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Namespace.Get(), o.Namespace.IsSet()
+}
+
+// HasNamespace returns a boolean if a field has been set.
+func (o *WorkItemApiResult) HasNamespace() bool {
+	if o != nil && o.Namespace.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNamespace gets a reference to the given NullableString and assigns it to the Namespace field.
+func (o *WorkItemApiResult) SetNamespace(v string) {
+	o.Namespace.Set(&v)
+}
+// SetNamespaceNil sets the value for Namespace to be an explicit nil
+func (o *WorkItemApiResult) SetNamespaceNil() {
+	o.Namespace.Set(nil)
+}
+
+// UnsetNamespace ensures that no value is present for Namespace, not even an explicit nil
+func (o *WorkItemApiResult) UnsetNamespace() {
+	o.Namespace.Unset()
+}
+
 func (o WorkItemApiResult) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1011,6 +1214,12 @@ func (o WorkItemApiResult) ToMap() (map[string]interface{}, error) {
 	toSerialize["state"] = o.State
 	toSerialize["priority"] = o.Priority
 	toSerialize["isAutomated"] = o.IsAutomated
+	if o.MustBeApproved.IsSet() {
+		toSerialize["mustBeApproved"] = o.MustBeApproved.Get()
+	}
+	if o.ExternalId.IsSet() {
+		toSerialize["externalId"] = o.ExternalId.Get()
+	}
 	toSerialize["attributes"] = o.Attributes
 	toSerialize["tags"] = o.Tags
 	toSerialize["sectionPreconditionSteps"] = o.SectionPreconditionSteps
@@ -1020,6 +1229,10 @@ func (o WorkItemApiResult) ToMap() (map[string]interface{}, error) {
 	toSerialize["postconditionSteps"] = o.PostconditionSteps
 	toSerialize["iterations"] = o.Iterations
 	toSerialize["autoTests"] = o.AutoTests
+	toSerialize["relatedWorkItems"] = o.RelatedWorkItems
+	if o.Layer.IsSet() {
+		toSerialize["layer"] = o.Layer.Get()
+	}
 	toSerialize["attachments"] = o.Attachments
 	toSerialize["links"] = o.Links
 	toSerialize["externalIssues"] = o.ExternalIssues
@@ -1033,6 +1246,9 @@ func (o WorkItemApiResult) ToMap() (map[string]interface{}, error) {
 		toSerialize["modifiedById"] = o.ModifiedById.Get()
 	}
 	toSerialize["isDeleted"] = o.IsDeleted
+	if o.Namespace.IsSet() {
+		toSerialize["namespace"] = o.Namespace.Get()
+	}
 	return toSerialize, nil
 }
 
@@ -1064,6 +1280,7 @@ func (o *WorkItemApiResult) UnmarshalJSON(data []byte) (err error) {
 		"postconditionSteps",
 		"iterations",
 		"autoTests",
+		"relatedWorkItems",
 		"attachments",
 		"links",
 		"externalIssues",

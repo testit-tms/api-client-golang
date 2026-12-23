@@ -5,12 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
+**IsDeleted** | **bool** | Indicates that the parameter is deleted | 
 
 ## Methods
 
 ### NewWorkItemParameterKeyApiResult
 
-`func NewWorkItemParameterKeyApiResult(id string, ) *WorkItemParameterKeyApiResult`
+`func NewWorkItemParameterKeyApiResult(id string, isDeleted bool, ) *WorkItemParameterKeyApiResult`
 
 NewWorkItemParameterKeyApiResult instantiates a new WorkItemParameterKeyApiResult object
 This constructor will assign default values to properties that have it defined,
@@ -43,6 +44,26 @@ and a boolean to check if the value has been set.
 `func (o *WorkItemParameterKeyApiResult) SetId(v string)`
 
 SetId sets Id field to given value.
+
+
+### GetIsDeleted
+
+`func (o *WorkItemParameterKeyApiResult) GetIsDeleted() bool`
+
+GetIsDeleted returns the IsDeleted field if non-nil, zero value otherwise.
+
+### GetIsDeletedOk
+
+`func (o *WorkItemParameterKeyApiResult) GetIsDeletedOk() (*bool, bool)`
+
+GetIsDeletedOk returns a tuple with the IsDeleted field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsDeleted
+
+`func (o *WorkItemParameterKeyApiResult) SetIsDeleted(v bool)`
+
+SetIsDeleted sets IsDeleted field to given value.
 
 
 

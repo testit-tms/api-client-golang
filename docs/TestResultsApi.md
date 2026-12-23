@@ -113,7 +113,7 @@ import (
 
 func main() {
 	externalProjectId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-	createDefectApiModel := *openapiclient.NewCreateDefectApiModel([]string{"TestResultIds_example"}, *openapiclient.NewExternalFormCreateModel(map[string][]openapiclient.ExternalFormAllowedValueModel{"key": []openapiclient.ExternalFormAllowedValueModel{*openapiclient.NewExternalFormAllowedValueModel(false)}}, []openapiclient.ExternalFormFieldModel{*openapiclient.NewExternalFormFieldModel(false)}, []openapiclient.ExternalFormLinkModel{*openapiclient.NewExternalFormLinkModel("Name_example", "Url_example")}, map[string]interface{}{"key": interface{}(123)})) // CreateDefectApiModel |  (optional)
+	createDefectApiModel := *openapiclient.NewCreateDefectApiModel([]string{"TestResultIds_example"}, *openapiclient.NewExternalFormCreateModel(map[string][]openapiclient.ExternalFormAllowedValueModel{"key": []openapiclient.ExternalFormAllowedValueModel{*openapiclient.NewExternalFormAllowedValueModel(false)}}, []openapiclient.ExternalFormFieldModel{*openapiclient.NewExternalFormFieldModel(interface{}(123), false, interface{}(123), interface{}(123))}, []openapiclient.ExternalFormLinkModel{*openapiclient.NewExternalFormLinkModel("Name_example", "Url_example")}, map[string]interface{}{"key": interface{}(123)})) // CreateDefectApiModel |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -458,7 +458,7 @@ import (
 
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Test result unique ID
-	operation := []openapiclient.Operation{*openapiclient.NewOperation()} // []Operation |  (optional)
+	operation := []openapiclient.Operation{*openapiclient.NewOperation(interface{}(123))} // []Operation |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

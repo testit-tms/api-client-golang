@@ -31,6 +31,7 @@ type WorkItemModel struct {
 	EntityTypeName WorkItemTypeModel `json:"entityTypeName"`
 	IsAutomated bool `json:"isAutomated"`
 	AutoTests []AutoTestModel `json:"autoTests,omitempty"`
+	RelatedWorkItems []RelatedTestCaseResult `json:"relatedWorkItems,omitempty"`
 	Attachments []AttachmentModel `json:"attachments,omitempty"`
 	SectionPreconditionSteps []StepModel `json:"sectionPreconditionSteps,omitempty"`
 	SectionPostconditionSteps []StepModel `json:"sectionPostconditionSteps,omitempty"`
@@ -44,6 +45,9 @@ type WorkItemModel struct {
 	CreatedById string `json:"createdById"`
 	ModifiedById NullableString `json:"modifiedById,omitempty"`
 	GlobalId int64 `json:"globalId"`
+	ExternalId NullableString `json:"externalId,omitempty"`
+	Namespace NullableString `json:"namespace,omitempty"`
+	MustBeApproved NullableBool `json:"mustBeApproved,omitempty"`
 	Id string `json:"id"`
 	SectionId string `json:"sectionId"`
 	Description NullableString `json:"description,omitempty"`
@@ -279,6 +283,39 @@ func (o *WorkItemModel) HasAutoTests() bool {
 // SetAutoTests gets a reference to the given []AutoTestModel and assigns it to the AutoTests field.
 func (o *WorkItemModel) SetAutoTests(v []AutoTestModel) {
 	o.AutoTests = v
+}
+
+// GetRelatedWorkItems returns the RelatedWorkItems field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemModel) GetRelatedWorkItems() []RelatedTestCaseResult {
+	if o == nil {
+		var ret []RelatedTestCaseResult
+		return ret
+	}
+	return o.RelatedWorkItems
+}
+
+// GetRelatedWorkItemsOk returns a tuple with the RelatedWorkItems field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemModel) GetRelatedWorkItemsOk() ([]RelatedTestCaseResult, bool) {
+	if o == nil || IsNil(o.RelatedWorkItems) {
+		return nil, false
+	}
+	return o.RelatedWorkItems, true
+}
+
+// HasRelatedWorkItems returns a boolean if a field has been set.
+func (o *WorkItemModel) HasRelatedWorkItems() bool {
+	if o != nil && !IsNil(o.RelatedWorkItems) {
+		return true
+	}
+
+	return false
+}
+
+// SetRelatedWorkItems gets a reference to the given []RelatedTestCaseResult and assigns it to the RelatedWorkItems field.
+func (o *WorkItemModel) SetRelatedWorkItems(v []RelatedTestCaseResult) {
+	o.RelatedWorkItems = v
 }
 
 // GetAttachments returns the Attachments field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -639,6 +676,132 @@ func (o *WorkItemModel) GetGlobalIdOk() (*int64, bool) {
 // SetGlobalId sets field value
 func (o *WorkItemModel) SetGlobalId(v int64) {
 	o.GlobalId = v
+}
+
+// GetExternalId returns the ExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemModel) GetExternalId() string {
+	if o == nil || IsNil(o.ExternalId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalId.Get()
+}
+
+// GetExternalIdOk returns a tuple with the ExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemModel) GetExternalIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExternalId.Get(), o.ExternalId.IsSet()
+}
+
+// HasExternalId returns a boolean if a field has been set.
+func (o *WorkItemModel) HasExternalId() bool {
+	if o != nil && o.ExternalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalId gets a reference to the given NullableString and assigns it to the ExternalId field.
+func (o *WorkItemModel) SetExternalId(v string) {
+	o.ExternalId.Set(&v)
+}
+// SetExternalIdNil sets the value for ExternalId to be an explicit nil
+func (o *WorkItemModel) SetExternalIdNil() {
+	o.ExternalId.Set(nil)
+}
+
+// UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
+func (o *WorkItemModel) UnsetExternalId() {
+	o.ExternalId.Unset()
+}
+
+// GetNamespace returns the Namespace field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemModel) GetNamespace() string {
+	if o == nil || IsNil(o.Namespace.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Namespace.Get()
+}
+
+// GetNamespaceOk returns a tuple with the Namespace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemModel) GetNamespaceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Namespace.Get(), o.Namespace.IsSet()
+}
+
+// HasNamespace returns a boolean if a field has been set.
+func (o *WorkItemModel) HasNamespace() bool {
+	if o != nil && o.Namespace.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNamespace gets a reference to the given NullableString and assigns it to the Namespace field.
+func (o *WorkItemModel) SetNamespace(v string) {
+	o.Namespace.Set(&v)
+}
+// SetNamespaceNil sets the value for Namespace to be an explicit nil
+func (o *WorkItemModel) SetNamespaceNil() {
+	o.Namespace.Set(nil)
+}
+
+// UnsetNamespace ensures that no value is present for Namespace, not even an explicit nil
+func (o *WorkItemModel) UnsetNamespace() {
+	o.Namespace.Unset()
+}
+
+// GetMustBeApproved returns the MustBeApproved field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemModel) GetMustBeApproved() bool {
+	if o == nil || IsNil(o.MustBeApproved.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.MustBeApproved.Get()
+}
+
+// GetMustBeApprovedOk returns a tuple with the MustBeApproved field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemModel) GetMustBeApprovedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MustBeApproved.Get(), o.MustBeApproved.IsSet()
+}
+
+// HasMustBeApproved returns a boolean if a field has been set.
+func (o *WorkItemModel) HasMustBeApproved() bool {
+	if o != nil && o.MustBeApproved.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMustBeApproved gets a reference to the given NullableBool and assigns it to the MustBeApproved field.
+func (o *WorkItemModel) SetMustBeApproved(v bool) {
+	o.MustBeApproved.Set(&v)
+}
+// SetMustBeApprovedNil sets the value for MustBeApproved to be an explicit nil
+func (o *WorkItemModel) SetMustBeApprovedNil() {
+	o.MustBeApproved.Set(nil)
+}
+
+// UnsetMustBeApproved ensures that no value is present for MustBeApproved, not even an explicit nil
+func (o *WorkItemModel) UnsetMustBeApproved() {
+	o.MustBeApproved.Unset()
 }
 
 // GetId returns the Id field value
@@ -1014,6 +1177,9 @@ func (o WorkItemModel) ToMap() (map[string]interface{}, error) {
 	if o.AutoTests != nil {
 		toSerialize["autoTests"] = o.AutoTests
 	}
+	if o.RelatedWorkItems != nil {
+		toSerialize["relatedWorkItems"] = o.RelatedWorkItems
+	}
 	if o.Attachments != nil {
 		toSerialize["attachments"] = o.Attachments
 	}
@@ -1038,6 +1204,15 @@ func (o WorkItemModel) ToMap() (map[string]interface{}, error) {
 		toSerialize["modifiedById"] = o.ModifiedById.Get()
 	}
 	toSerialize["globalId"] = o.GlobalId
+	if o.ExternalId.IsSet() {
+		toSerialize["externalId"] = o.ExternalId.Get()
+	}
+	if o.Namespace.IsSet() {
+		toSerialize["namespace"] = o.Namespace.Get()
+	}
+	if o.MustBeApproved.IsSet() {
+		toSerialize["mustBeApproved"] = o.MustBeApproved.Get()
+	}
 	toSerialize["id"] = o.Id
 	toSerialize["sectionId"] = o.SectionId
 	if o.Description.IsSet() {

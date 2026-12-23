@@ -40,6 +40,9 @@ const (
 	BACKGROUNDJOBTYPE_COPY_SECTIONS BackgroundJobType = "CopySections"
 	BACKGROUNDJOBTYPE_DELETE_SECTION BackgroundJobType = "DeleteSection"
 	BACKGROUNDJOBTYPE_IMPORT_AUTO_TESTS_REPORT BackgroundJobType = "ImportAutoTestsReport"
+	BACKGROUNDJOBTYPE_ANALYZE_AUTO_TEST_LAYERS BackgroundJobType = "AnalyzeAutoTestLayers"
+	BACKGROUNDJOBTYPE_ACTUALIZE_WORK_ITEM_ITERATIONS BackgroundJobType = "ActualizeWorkItemIterations"
+	BACKGROUNDJOBTYPE_ACTUALIZE_WORK_ITEM_PARAMETERS BackgroundJobType = "ActualizeWorkItemParameters"
 )
 
 // All allowed values of BackgroundJobType enum
@@ -64,6 +67,9 @@ var AllowedBackgroundJobTypeEnumValues = []BackgroundJobType{
 	"CopySections",
 	"DeleteSection",
 	"ImportAutoTestsReport",
+	"AnalyzeAutoTestLayers",
+	"ActualizeWorkItemIterations",
+	"ActualizeWorkItemParameters",
 }
 
 func (v *BackgroundJobType) UnmarshalJSON(src []byte) error {

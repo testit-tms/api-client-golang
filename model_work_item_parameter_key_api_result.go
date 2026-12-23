@@ -22,6 +22,8 @@ var _ MappedNullable = &WorkItemParameterKeyApiResult{}
 // WorkItemParameterKeyApiResult struct for WorkItemParameterKeyApiResult
 type WorkItemParameterKeyApiResult struct {
 	Id string `json:"id"`
+	// Indicates that the parameter is deleted
+	IsDeleted bool `json:"isDeleted"`
 }
 
 type _WorkItemParameterKeyApiResult WorkItemParameterKeyApiResult
@@ -30,9 +32,10 @@ type _WorkItemParameterKeyApiResult WorkItemParameterKeyApiResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkItemParameterKeyApiResult(id string) *WorkItemParameterKeyApiResult {
+func NewWorkItemParameterKeyApiResult(id string, isDeleted bool) *WorkItemParameterKeyApiResult {
 	this := WorkItemParameterKeyApiResult{}
 	this.Id = id
+	this.IsDeleted = isDeleted
 	return &this
 }
 
@@ -68,6 +71,30 @@ func (o *WorkItemParameterKeyApiResult) SetId(v string) {
 	o.Id = v
 }
 
+// GetIsDeleted returns the IsDeleted field value
+func (o *WorkItemParameterKeyApiResult) GetIsDeleted() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsDeleted
+}
+
+// GetIsDeletedOk returns a tuple with the IsDeleted field value
+// and a boolean to check if the value has been set.
+func (o *WorkItemParameterKeyApiResult) GetIsDeletedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IsDeleted, true
+}
+
+// SetIsDeleted sets field value
+func (o *WorkItemParameterKeyApiResult) SetIsDeleted(v bool) {
+	o.IsDeleted = v
+}
+
 func (o WorkItemParameterKeyApiResult) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -79,6 +106,7 @@ func (o WorkItemParameterKeyApiResult) MarshalJSON() ([]byte, error) {
 func (o WorkItemParameterKeyApiResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
+	toSerialize["isDeleted"] = o.IsDeleted
 	return toSerialize, nil
 }
 
@@ -88,6 +116,7 @@ func (o *WorkItemParameterKeyApiResult) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
+		"isDeleted",
 	}
 
 	allProperties := make(map[string]interface{})

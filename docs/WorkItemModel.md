@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **EntityTypeName** | [**WorkItemTypeModel**](WorkItemTypeModel.md) |  | 
 **IsAutomated** | **bool** |  | 
 **AutoTests** | Pointer to [**[]AutoTestModel**](AutoTestModel.md) |  | [optional] 
+**RelatedWorkItems** | Pointer to [**[]RelatedTestCaseResult**](RelatedTestCaseResult.md) |  | [optional] 
 **Attachments** | Pointer to [**[]AttachmentModel**](AttachmentModel.md) |  | [optional] 
 **SectionPreconditionSteps** | Pointer to [**[]StepModel**](StepModel.md) |  | [optional] 
 **SectionPostconditionSteps** | Pointer to [**[]StepModel**](StepModel.md) |  | [optional] 
@@ -23,6 +24,9 @@ Name | Type | Description | Notes
 **CreatedById** | **string** |  | 
 **ModifiedById** | Pointer to **NullableString** |  | [optional] 
 **GlobalId** | **int64** |  | 
+**ExternalId** | Pointer to **NullableString** |  | [optional] 
+**Namespace** | Pointer to **NullableString** |  | [optional] 
+**MustBeApproved** | Pointer to **NullableBool** |  | [optional] 
 **Id** | **string** |  | 
 **SectionId** | **string** |  | 
 **Description** | Pointer to **NullableString** |  | [optional] 
@@ -212,6 +216,41 @@ HasAutoTests returns a boolean if a field has been set.
 `func (o *WorkItemModel) UnsetAutoTests()`
 
 UnsetAutoTests ensures that no value is present for AutoTests, not even an explicit nil
+### GetRelatedWorkItems
+
+`func (o *WorkItemModel) GetRelatedWorkItems() []RelatedTestCaseResult`
+
+GetRelatedWorkItems returns the RelatedWorkItems field if non-nil, zero value otherwise.
+
+### GetRelatedWorkItemsOk
+
+`func (o *WorkItemModel) GetRelatedWorkItemsOk() (*[]RelatedTestCaseResult, bool)`
+
+GetRelatedWorkItemsOk returns a tuple with the RelatedWorkItems field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRelatedWorkItems
+
+`func (o *WorkItemModel) SetRelatedWorkItems(v []RelatedTestCaseResult)`
+
+SetRelatedWorkItems sets RelatedWorkItems field to given value.
+
+### HasRelatedWorkItems
+
+`func (o *WorkItemModel) HasRelatedWorkItems() bool`
+
+HasRelatedWorkItems returns a boolean if a field has been set.
+
+### SetRelatedWorkItemsNil
+
+`func (o *WorkItemModel) SetRelatedWorkItemsNil(b bool)`
+
+ SetRelatedWorkItemsNil sets the value for RelatedWorkItems to be an explicit nil
+
+### UnsetRelatedWorkItems
+`func (o *WorkItemModel) UnsetRelatedWorkItems()`
+
+UnsetRelatedWorkItems ensures that no value is present for RelatedWorkItems, not even an explicit nil
 ### GetAttachments
 
 `func (o *WorkItemModel) GetAttachments() []AttachmentModel`
@@ -542,6 +581,111 @@ and a boolean to check if the value has been set.
 SetGlobalId sets GlobalId field to given value.
 
 
+### GetExternalId
+
+`func (o *WorkItemModel) GetExternalId() string`
+
+GetExternalId returns the ExternalId field if non-nil, zero value otherwise.
+
+### GetExternalIdOk
+
+`func (o *WorkItemModel) GetExternalIdOk() (*string, bool)`
+
+GetExternalIdOk returns a tuple with the ExternalId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExternalId
+
+`func (o *WorkItemModel) SetExternalId(v string)`
+
+SetExternalId sets ExternalId field to given value.
+
+### HasExternalId
+
+`func (o *WorkItemModel) HasExternalId() bool`
+
+HasExternalId returns a boolean if a field has been set.
+
+### SetExternalIdNil
+
+`func (o *WorkItemModel) SetExternalIdNil(b bool)`
+
+ SetExternalIdNil sets the value for ExternalId to be an explicit nil
+
+### UnsetExternalId
+`func (o *WorkItemModel) UnsetExternalId()`
+
+UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
+### GetNamespace
+
+`func (o *WorkItemModel) GetNamespace() string`
+
+GetNamespace returns the Namespace field if non-nil, zero value otherwise.
+
+### GetNamespaceOk
+
+`func (o *WorkItemModel) GetNamespaceOk() (*string, bool)`
+
+GetNamespaceOk returns a tuple with the Namespace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNamespace
+
+`func (o *WorkItemModel) SetNamespace(v string)`
+
+SetNamespace sets Namespace field to given value.
+
+### HasNamespace
+
+`func (o *WorkItemModel) HasNamespace() bool`
+
+HasNamespace returns a boolean if a field has been set.
+
+### SetNamespaceNil
+
+`func (o *WorkItemModel) SetNamespaceNil(b bool)`
+
+ SetNamespaceNil sets the value for Namespace to be an explicit nil
+
+### UnsetNamespace
+`func (o *WorkItemModel) UnsetNamespace()`
+
+UnsetNamespace ensures that no value is present for Namespace, not even an explicit nil
+### GetMustBeApproved
+
+`func (o *WorkItemModel) GetMustBeApproved() bool`
+
+GetMustBeApproved returns the MustBeApproved field if non-nil, zero value otherwise.
+
+### GetMustBeApprovedOk
+
+`func (o *WorkItemModel) GetMustBeApprovedOk() (*bool, bool)`
+
+GetMustBeApprovedOk returns a tuple with the MustBeApproved field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMustBeApproved
+
+`func (o *WorkItemModel) SetMustBeApproved(v bool)`
+
+SetMustBeApproved sets MustBeApproved field to given value.
+
+### HasMustBeApproved
+
+`func (o *WorkItemModel) HasMustBeApproved() bool`
+
+HasMustBeApproved returns a boolean if a field has been set.
+
+### SetMustBeApprovedNil
+
+`func (o *WorkItemModel) SetMustBeApprovedNil(b bool)`
+
+ SetMustBeApprovedNil sets the value for MustBeApproved to be an explicit nil
+
+### UnsetMustBeApproved
+`func (o *WorkItemModel) UnsetMustBeApproved()`
+
+UnsetMustBeApproved ensures that no value is present for MustBeApproved, not even an explicit nil
 ### GetId
 
 `func (o *WorkItemModel) GetId() string`

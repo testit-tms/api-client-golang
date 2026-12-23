@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **IsFlaky** | **bool** |  | 
 **ExternalKey** | Pointer to **NullableString** |  | [optional] 
 **GlobalId** | **int64** |  | 
+**AutoTestCaseGlobalId** | Pointer to **NullableInt64** | Global identifier of the auto test case work item linked with the autotest | [optional] 
 **IsDeleted** | **bool** |  | 
 **MustBeApproved** | **bool** |  | 
 **CreatedDate** | **time.Time** |  | 
@@ -470,6 +471,41 @@ and a boolean to check if the value has been set.
 SetGlobalId sets GlobalId field to given value.
 
 
+### GetAutoTestCaseGlobalId
+
+`func (o *AutoTestApiResult) GetAutoTestCaseGlobalId() int64`
+
+GetAutoTestCaseGlobalId returns the AutoTestCaseGlobalId field if non-nil, zero value otherwise.
+
+### GetAutoTestCaseGlobalIdOk
+
+`func (o *AutoTestApiResult) GetAutoTestCaseGlobalIdOk() (*int64, bool)`
+
+GetAutoTestCaseGlobalIdOk returns a tuple with the AutoTestCaseGlobalId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutoTestCaseGlobalId
+
+`func (o *AutoTestApiResult) SetAutoTestCaseGlobalId(v int64)`
+
+SetAutoTestCaseGlobalId sets AutoTestCaseGlobalId field to given value.
+
+### HasAutoTestCaseGlobalId
+
+`func (o *AutoTestApiResult) HasAutoTestCaseGlobalId() bool`
+
+HasAutoTestCaseGlobalId returns a boolean if a field has been set.
+
+### SetAutoTestCaseGlobalIdNil
+
+`func (o *AutoTestApiResult) SetAutoTestCaseGlobalIdNil(b bool)`
+
+ SetAutoTestCaseGlobalIdNil sets the value for AutoTestCaseGlobalId to be an explicit nil
+
+### UnsetAutoTestCaseGlobalId
+`func (o *AutoTestApiResult) UnsetAutoTestCaseGlobalId()`
+
+UnsetAutoTestCaseGlobalId ensures that no value is present for AutoTestCaseGlobalId, not even an explicit nil
 ### GetIsDeleted
 
 `func (o *AutoTestApiResult) GetIsDeleted() bool`

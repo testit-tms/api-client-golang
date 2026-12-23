@@ -21,12 +21,17 @@ var _ MappedNullable = &TestStatusApiResult{}
 
 // TestStatusApiResult struct for TestStatusApiResult
 type TestStatusApiResult struct {
+	// Identifier of the test status.
 	Id string `json:"id"`
+	// Name of the test status.
 	Name string `json:"name"`
-	// Collection of possible status types
+	// Type of the test status.
 	Type TestStatusApiType `json:"type"`
+	// Indicates whether the test status is a system one.
 	IsSystem bool `json:"isSystem"`
+	// Code of the test status.
 	Code string `json:"code"`
+	// Description of the test status.
 	Description NullableString `json:"description,omitempty"`
 }
 
