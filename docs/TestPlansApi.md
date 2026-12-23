@@ -4,8 +4,6 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**AddTestPointsWithSections**](TestPlansAPI.md#AddTestPointsWithSections) | **Post** /api/v2/testPlans/{id}/test-points/withSections | Add test-points to TestPlan with sections
-[**AddWorkItemsWithSections**](TestPlansAPI.md#AddWorkItemsWithSections) | **Post** /api/v2/testPlans/{id}/workItems/withSections | Add WorkItems to TestPlan with Sections as TestSuites
 [**ApiV2TestPlansIdAnalyticsGet**](TestPlansAPI.md#ApiV2TestPlansIdAnalyticsGet) | **Get** /api/v2/testPlans/{id}/analytics | Get analytics by TestPlan
 [**ApiV2TestPlansIdAutobalancePost**](TestPlansAPI.md#ApiV2TestPlansIdAutobalancePost) | **Post** /api/v2/testPlans/{id}/autobalance | Distribute test points between the users
 [**ApiV2TestPlansIdConfigurationsGet**](TestPlansAPI.md#ApiV2TestPlansIdConfigurationsGet) | **Get** /api/v2/testPlans/{id}/configurations | Get TestPlan configurations
@@ -15,7 +13,6 @@ Method | HTTP request | Description
 [**ApiV2TestPlansIdLinksGet**](TestPlansAPI.md#ApiV2TestPlansIdLinksGet) | **Get** /api/v2/testPlans/{id}/links | Get Links of TestPlan
 [**ApiV2TestPlansIdPatch**](TestPlansAPI.md#ApiV2TestPlansIdPatch) | **Patch** /api/v2/testPlans/{id} | Patch test plan
 [**ApiV2TestPlansIdSummariesGet**](TestPlansAPI.md#ApiV2TestPlansIdSummariesGet) | **Get** /api/v2/testPlans/{id}/summaries | Get summary by TestPlan
-[**ApiV2TestPlansIdTestPointsLastResultsGet**](TestPlansAPI.md#ApiV2TestPlansIdTestPointsLastResultsGet) | **Get** /api/v2/testPlans/{id}/testPoints/lastResults | Get TestPoints with last result from TestPlan
 [**ApiV2TestPlansIdTestPointsResetPost**](TestPlansAPI.md#ApiV2TestPlansIdTestPointsResetPost) | **Post** /api/v2/testPlans/{id}/testPoints/reset | Reset TestPoints status of TestPlan
 [**ApiV2TestPlansIdTestPointsTesterDelete**](TestPlansAPI.md#ApiV2TestPlansIdTestPointsTesterDelete) | **Delete** /api/v2/testPlans/{id}/testPoints/tester | Unassign users from multiple test points
 [**ApiV2TestPlansIdTestPointsTesterUserIdPost**](TestPlansAPI.md#ApiV2TestPlansIdTestPointsTesterUserIdPost) | **Post** /api/v2/testPlans/{id}/testPoints/tester/{userId} | Assign user as a tester to multiple test points
@@ -36,144 +33,6 @@ Method | HTTP request | Description
 [**Start**](TestPlansAPI.md#Start) | **Post** /api/v2/testPlans/{id}/start | Start TestPlan
 [**UpdateTestPlan**](TestPlansAPI.md#UpdateTestPlan) | **Put** /api/v2/testPlans | Update TestPlan
 
-
-
-## AddTestPointsWithSections
-
-> AddTestPointsWithSections(ctx, id).WorkItemSelectModel(workItemSelectModel).Execute()
-
-Add test-points to TestPlan with sections
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
-)
-
-func main() {
-	id := "3fa85f64-5717-4562-b3fc-2c963f66afa6" // string | Test plan internal (guid format) or global (int format) identifier
-	workItemSelectModel := *openapiclient.NewWorkItemSelectModel(*openapiclient.NewWorkItemFilterModel()) // WorkItemSelectModel | Filter object to retrieve work items for test-suite's project (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.TestPlansAPI.AddTestPointsWithSections(context.Background(), id).WorkItemSelectModel(workItemSelectModel).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TestPlansAPI.AddTestPointsWithSections``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | Test plan internal (guid format) or global (int format) identifier | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiAddTestPointsWithSectionsRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **workItemSelectModel** | [**WorkItemSelectModel**](WorkItemSelectModel.md) | Filter object to retrieve work items for test-suite&#39;s project | 
-
-### Return type
-
- (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## AddWorkItemsWithSections
-
-> AddWorkItemsWithSections(ctx, id).RequestBody(requestBody).Execute()
-
-Add WorkItems to TestPlan with Sections as TestSuites
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
-)
-
-func main() {
-	id := "3fa85f64-5717-4562-b3fc-2c963f66afa6" // string | Test plan internal (guid format) or global (int format) identifier
-	requestBody := []string{"Property_example"} // []string |  (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.TestPlansAPI.AddWorkItemsWithSections(context.Background(), id).RequestBody(requestBody).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TestPlansAPI.AddWorkItemsWithSections``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | Test plan internal (guid format) or global (int format) identifier | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiAddWorkItemsWithSectionsRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **requestBody** | **[]string** |  | 
-
-### Return type
-
- (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
 
 
 ## ApiV2TestPlansIdAnalyticsGet
@@ -712,7 +571,7 @@ import (
 
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Unique ID of the test plan
-	operation := []openapiclient.Operation{*openapiclient.NewOperation()} // []Operation |  (optional)
+	operation := []openapiclient.Operation{*openapiclient.NewOperation(interface{}(123))} // []Operation |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -815,88 +674,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**TestPlanSummaryModel**](TestPlanSummaryModel.md)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ApiV2TestPlansIdTestPointsLastResultsGet
-
-> []TestPointWithLastResultResponseModel ApiV2TestPlansIdTestPointsLastResultsGet(ctx, id).TesterId(testerId).Skip(skip).Take(take).OrderBy(orderBy).SearchField(searchField).SearchValue(searchValue).Execute()
-
-Get TestPoints with last result from TestPlan
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
-)
-
-func main() {
-	id := "3fa85f64-5717-4562-b3fc-2c963f66afa6" // string | Test plan internal (guid format) or global (int format) identifier
-	testerId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
-	skip := int32(56) // int32 | Amount of items to be skipped (offset) (optional)
-	take := int32(56) // int32 | Amount of items to be taken (limit) (optional)
-	orderBy := "orderBy_example" // string | SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-	searchField := "searchField_example" // string | Property name for searching (optional)
-	searchValue := "searchValue_example" // string | Value for searching (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TestPlansAPI.ApiV2TestPlansIdTestPointsLastResultsGet(context.Background(), id).TesterId(testerId).Skip(skip).Take(take).OrderBy(orderBy).SearchField(searchField).SearchValue(searchValue).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TestPlansAPI.ApiV2TestPlansIdTestPointsLastResultsGet``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiV2TestPlansIdTestPointsLastResultsGet`: []TestPointWithLastResultResponseModel
-	fmt.Fprintf(os.Stdout, "Response from `TestPlansAPI.ApiV2TestPlansIdTestPointsLastResultsGet`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | Test plan internal (guid format) or global (int format) identifier | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiV2TestPlansIdTestPointsLastResultsGetRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **testerId** | **string** |  | 
- **skip** | **int32** | Amount of items to be skipped (offset) | 
- **take** | **int32** | Amount of items to be taken (limit) | 
- **orderBy** | **string** | SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) | 
- **searchField** | **string** | Property name for searching | 
- **searchValue** | **string** | Value for searching | 
-
-### Return type
-
-[**[]TestPointWithLastResultResponseModel**](TestPointWithLastResultResponseModel.md)
 
 ### Authorization
 
@@ -1499,7 +1276,7 @@ Name | Type | Description  | Notes
 
 ## Clone
 
-> TestPlanModel Clone(ctx, id).Execute()
+> TestPlanModel Clone(ctx, id).CloneTestPlanApiModel(cloneTestPlanApiModel).Execute()
 
 Clone TestPlan
 
@@ -1519,10 +1296,11 @@ import (
 
 func main() {
 	id := "3fa85f64-5717-4562-b3fc-2c963f66afa6" // string | Test plan internal (guid format) or global (int format) identifier
+	cloneTestPlanApiModel := *openapiclient.NewCloneTestPlanApiModel(false) // CloneTestPlanApiModel | Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TestPlansAPI.Clone(context.Background(), id).Execute()
+	resp, r, err := apiClient.TestPlansAPI.Clone(context.Background(), id).CloneTestPlanApiModel(cloneTestPlanApiModel).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TestPlansAPI.Clone``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1548,6 +1326,7 @@ Other parameters are passed through a pointer to a apiCloneRequest struct via th
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **cloneTestPlanApiModel** | [**CloneTestPlanApiModel**](CloneTestPlanApiModel.md) | Clone options. An empty body keeps the previous behavior — testers of the copy are reset | 
 
 ### Return type
 
@@ -1559,7 +1338,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

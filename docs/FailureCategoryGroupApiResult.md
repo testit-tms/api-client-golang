@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FieldValue** | Pointer to **interface{}** | Group field value | [optional] 
-**DisplayFieldValue** | Pointer to **interface{}** | Group display field value | [optional] 
+**FieldValue** | **interface{}** | Group field value | 
+**DisplayFieldValue** | **interface{}** | Group display field value | 
 **Count** | **int32** | Group entries count | 
 
 ## Methods
 
 ### NewFailureCategoryGroupApiResult
 
-`func NewFailureCategoryGroupApiResult(count int32, ) *FailureCategoryGroupApiResult`
+`func NewFailureCategoryGroupApiResult(fieldValue interface{}, displayFieldValue interface{}, count int32, ) *FailureCategoryGroupApiResult`
 
 NewFailureCategoryGroupApiResult instantiates a new FailureCategoryGroupApiResult object
 This constructor will assign default values to properties that have it defined,
@@ -46,11 +46,6 @@ and a boolean to check if the value has been set.
 
 SetFieldValue sets FieldValue field to given value.
 
-### HasFieldValue
-
-`func (o *FailureCategoryGroupApiResult) HasFieldValue() bool`
-
-HasFieldValue returns a boolean if a field has been set.
 
 ### SetFieldValueNil
 
@@ -81,11 +76,6 @@ and a boolean to check if the value has been set.
 
 SetDisplayFieldValue sets DisplayFieldValue field to given value.
 
-### HasDisplayFieldValue
-
-`func (o *FailureCategoryGroupApiResult) HasDisplayFieldValue() bool`
-
-HasDisplayFieldValue returns a boolean if a field has been set.
 
 ### SetDisplayFieldValueNil
 

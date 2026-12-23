@@ -60,6 +60,10 @@ type DetailedProjectApiResult struct {
 	Type ProjectType `json:"type"`
 	// ID of the workflow used in project
 	WorkflowId string `json:"workflowId"`
+	// Test strategy of the project
+	TestStrategy TestStrategy `json:"testStrategy"`
+	// Coverage mode of test cases of the project
+	TestCaseCoverageMode TestCaseCoverageMode `json:"testCaseCoverageMode"`
 }
 
 type _DetailedProjectApiResult DetailedProjectApiResult
@@ -68,7 +72,7 @@ type _DetailedProjectApiResult DetailedProjectApiResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDetailedProjectApiResult(id string, name string, isFavorite bool, workItemsCount int64, isDeleted bool, createdDate time.Time, createdById string, globalId int64, type_ ProjectType, workflowId string) *DetailedProjectApiResult {
+func NewDetailedProjectApiResult(id string, name string, isFavorite bool, workItemsCount int64, isDeleted bool, createdDate time.Time, createdById string, globalId int64, type_ ProjectType, workflowId string, testStrategy TestStrategy, testCaseCoverageMode TestCaseCoverageMode) *DetailedProjectApiResult {
 	this := DetailedProjectApiResult{}
 	this.Id = id
 	this.Name = name
@@ -80,6 +84,8 @@ func NewDetailedProjectApiResult(id string, name string, isFavorite bool, workIt
 	this.GlobalId = globalId
 	this.Type = type_
 	this.WorkflowId = workflowId
+	this.TestStrategy = testStrategy
+	this.TestCaseCoverageMode = testCaseCoverageMode
 	return &this
 }
 
@@ -691,6 +697,54 @@ func (o *DetailedProjectApiResult) SetWorkflowId(v string) {
 	o.WorkflowId = v
 }
 
+// GetTestStrategy returns the TestStrategy field value
+func (o *DetailedProjectApiResult) GetTestStrategy() TestStrategy {
+	if o == nil {
+		var ret TestStrategy
+		return ret
+	}
+
+	return o.TestStrategy
+}
+
+// GetTestStrategyOk returns a tuple with the TestStrategy field value
+// and a boolean to check if the value has been set.
+func (o *DetailedProjectApiResult) GetTestStrategyOk() (*TestStrategy, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TestStrategy, true
+}
+
+// SetTestStrategy sets field value
+func (o *DetailedProjectApiResult) SetTestStrategy(v TestStrategy) {
+	o.TestStrategy = v
+}
+
+// GetTestCaseCoverageMode returns the TestCaseCoverageMode field value
+func (o *DetailedProjectApiResult) GetTestCaseCoverageMode() TestCaseCoverageMode {
+	if o == nil {
+		var ret TestCaseCoverageMode
+		return ret
+	}
+
+	return o.TestCaseCoverageMode
+}
+
+// GetTestCaseCoverageModeOk returns a tuple with the TestCaseCoverageMode field value
+// and a boolean to check if the value has been set.
+func (o *DetailedProjectApiResult) GetTestCaseCoverageModeOk() (*TestCaseCoverageMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TestCaseCoverageMode, true
+}
+
+// SetTestCaseCoverageMode sets field value
+func (o *DetailedProjectApiResult) SetTestCaseCoverageMode(v TestCaseCoverageMode) {
+	o.TestCaseCoverageMode = v
+}
+
 func (o DetailedProjectApiResult) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -738,6 +792,8 @@ func (o DetailedProjectApiResult) ToMap() (map[string]interface{}, error) {
 	toSerialize["globalId"] = o.GlobalId
 	toSerialize["type"] = o.Type
 	toSerialize["workflowId"] = o.WorkflowId
+	toSerialize["testStrategy"] = o.TestStrategy
+	toSerialize["testCaseCoverageMode"] = o.TestCaseCoverageMode
 	return toSerialize, nil
 }
 
@@ -756,6 +812,8 @@ func (o *DetailedProjectApiResult) UnmarshalJSON(data []byte) (err error) {
 		"globalId",
 		"type",
 		"workflowId",
+		"testStrategy",
+		"testCaseCoverageMode",
 	}
 
 	allProperties := make(map[string]interface{})

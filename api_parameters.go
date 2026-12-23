@@ -410,7 +410,7 @@ func (a *ParametersAPIService) ApiV2ParametersBulkPutExecute(r ApiApiV2Parameter
 type ApiApiV2ParametersGroupsGetRequest struct {
 	ctx context.Context
 	ApiService *ParametersAPIService
-	parameterKeyIds *[]string
+	workItemParameterIds *[]string
 	name *string
 	isDeleted *bool
 	projectIds *[]*string
@@ -421,8 +421,8 @@ type ApiApiV2ParametersGroupsGetRequest struct {
 	searchValue *string
 }
 
-func (r ApiApiV2ParametersGroupsGetRequest) ParameterKeyIds(parameterKeyIds []string) ApiApiV2ParametersGroupsGetRequest {
-	r.parameterKeyIds = &parameterKeyIds
+func (r ApiApiV2ParametersGroupsGetRequest) WorkItemParameterIds(workItemParameterIds []string) ApiApiV2ParametersGroupsGetRequest {
+	r.workItemParameterIds = &workItemParameterIds
 	return r
 }
 
@@ -521,15 +521,15 @@ func (a *ParametersAPIService) ApiV2ParametersGroupsGetExecute(r ApiApiV2Paramet
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	if r.parameterKeyIds != nil {
-		t := *r.parameterKeyIds
+	if r.workItemParameterIds != nil {
+		t := *r.workItemParameterIds
 		if reflect.TypeOf(t).Kind() == reflect.Slice {
 			s := reflect.ValueOf(t)
 			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "parameterKeyIds", s.Index(i).Interface(), "form", "multi")
+				parameterAddToHeaderOrQuery(localVarQueryParams, "workItemParameterIds", s.Index(i).Interface(), "form", "multi")
 			}
 		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "parameterKeyIds", t, "form", "multi")
+			parameterAddToHeaderOrQuery(localVarQueryParams, "workItemParameterIds", t, "form", "multi")
 		}
 	}
 	if r.name != nil {

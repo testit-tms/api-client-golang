@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Uri** | Pointer to **NullableString** |  | [optional] 
+**Uri** | **NullableString** |  | 
 **StatusCode** | **int32** |  | 
-**RequestBody** | Pointer to **NullableString** |  | [optional] 
-**RequestMeta** | **string** |  | 
-**ResponseBody** | **string** |  | 
-**ResponseMeta** | **string** |  | 
+**RequestBody** | **NullableString** |  | 
+**RequestMeta** | **NullableString** |  | 
+**ResponseBody** | **NullableString** |  | 
+**ResponseMeta** | **NullableString** |  | 
 
 ## Methods
 
 ### NewWebhookResponse
 
-`func NewWebhookResponse(statusCode int32, requestMeta string, responseBody string, responseMeta string, ) *WebhookResponse`
+`func NewWebhookResponse(uri NullableString, statusCode int32, requestBody NullableString, requestMeta NullableString, responseBody NullableString, responseMeta NullableString, ) *WebhookResponse`
 
 NewWebhookResponse instantiates a new WebhookResponse object
 This constructor will assign default values to properties that have it defined,
@@ -49,11 +49,6 @@ and a boolean to check if the value has been set.
 
 SetUri sets Uri field to given value.
 
-### HasUri
-
-`func (o *WebhookResponse) HasUri() bool`
-
-HasUri returns a boolean if a field has been set.
 
 ### SetUriNil
 
@@ -104,11 +99,6 @@ and a boolean to check if the value has been set.
 
 SetRequestBody sets RequestBody field to given value.
 
-### HasRequestBody
-
-`func (o *WebhookResponse) HasRequestBody() bool`
-
-HasRequestBody returns a boolean if a field has been set.
 
 ### SetRequestBodyNil
 
@@ -140,6 +130,16 @@ and a boolean to check if the value has been set.
 SetRequestMeta sets RequestMeta field to given value.
 
 
+### SetRequestMetaNil
+
+`func (o *WebhookResponse) SetRequestMetaNil(b bool)`
+
+ SetRequestMetaNil sets the value for RequestMeta to be an explicit nil
+
+### UnsetRequestMeta
+`func (o *WebhookResponse) UnsetRequestMeta()`
+
+UnsetRequestMeta ensures that no value is present for RequestMeta, not even an explicit nil
 ### GetResponseBody
 
 `func (o *WebhookResponse) GetResponseBody() string`
@@ -160,6 +160,16 @@ and a boolean to check if the value has been set.
 SetResponseBody sets ResponseBody field to given value.
 
 
+### SetResponseBodyNil
+
+`func (o *WebhookResponse) SetResponseBodyNil(b bool)`
+
+ SetResponseBodyNil sets the value for ResponseBody to be an explicit nil
+
+### UnsetResponseBody
+`func (o *WebhookResponse) UnsetResponseBody()`
+
+UnsetResponseBody ensures that no value is present for ResponseBody, not even an explicit nil
 ### GetResponseMeta
 
 `func (o *WebhookResponse) GetResponseMeta() string`
@@ -180,6 +190,16 @@ and a boolean to check if the value has been set.
 SetResponseMeta sets ResponseMeta field to given value.
 
 
+### SetResponseMetaNil
+
+`func (o *WebhookResponse) SetResponseMetaNil(b bool)`
+
+ SetResponseMetaNil sets the value for ResponseMeta to be an explicit nil
+
+### UnsetResponseMeta
+`func (o *WebhookResponse) UnsetResponseMeta()`
+
+UnsetResponseMeta ensures that no value is present for ResponseMeta, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

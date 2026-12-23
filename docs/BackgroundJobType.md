@@ -43,6 +43,12 @@
 
 * `IMPORT_AUTO_TESTS_REPORT` (value: `"ImportAutoTestsReport"`)
 
+* `ANALYZE_AUTO_TEST_LAYERS` (value: `"AnalyzeAutoTestLayers"`)
+
+* `ACTUALIZE_WORK_ITEM_ITERATIONS` (value: `"ActualizeWorkItemIterations"`)
+
+* `ACTUALIZE_WORK_ITEM_PARAMETERS` (value: `"ActualizeWorkItemParameters"`)
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

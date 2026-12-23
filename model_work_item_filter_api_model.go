@@ -39,6 +39,8 @@ type WorkItemFilterApiModel struct {
 	IsDeleted NullableBool `json:"isDeleted,omitempty"`
 	// Collection of section identifiers
 	SectionIds []string `json:"sectionIds,omitempty"`
+	// Collection of namespace identifiers
+	NamespaceIds []string `json:"namespaceIds,omitempty"`
 	// Collection of identifiers of users who created work item
 	CreatedByIds []string `json:"createdByIds,omitempty"`
 	// Collection of identifiers of users who applied last modification to work item
@@ -75,6 +77,14 @@ type WorkItemFilterApiModel struct {
 	ExternalMetadata NullableWorkItemExternalMetadataFilterApiModel `json:"externalMetadata,omitempty"`
 	// Specifies auto test case layers to search for
 	Layers []string `json:"layers,omitempty"`
+	// Specifies list of auto test case layer sources to search for
+	LayerSources []LayerSource `json:"layerSources,omitempty"`
+	// External identifier of the work item
+	ExternalId NullableString `json:"externalId,omitempty"`
+	// Collection of work item parameter names to search for
+	ParameterNames []string `json:"parameterNames,omitempty"`
+	// Inquiry filter over work item
+	InquiryFilter NullableIFilter `json:"inquiryFilter,omitempty"`
 }
 
 // NewWorkItemFilterApiModel instantiates a new WorkItemFilterApiModel object
@@ -449,6 +459,39 @@ func (o *WorkItemFilterApiModel) HasSectionIds() bool {
 // SetSectionIds gets a reference to the given []string and assigns it to the SectionIds field.
 func (o *WorkItemFilterApiModel) SetSectionIds(v []string) {
 	o.SectionIds = v
+}
+
+// GetNamespaceIds returns the NamespaceIds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemFilterApiModel) GetNamespaceIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.NamespaceIds
+}
+
+// GetNamespaceIdsOk returns a tuple with the NamespaceIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemFilterApiModel) GetNamespaceIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.NamespaceIds) {
+		return nil, false
+	}
+	return o.NamespaceIds, true
+}
+
+// HasNamespaceIds returns a boolean if a field has been set.
+func (o *WorkItemFilterApiModel) HasNamespaceIds() bool {
+	if o != nil && !IsNil(o.NamespaceIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetNamespaceIds gets a reference to the given []string and assigns it to the NamespaceIds field.
+func (o *WorkItemFilterApiModel) SetNamespaceIds(v []string) {
+	o.NamespaceIds = v
 }
 
 // GetCreatedByIds returns the CreatedByIds field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1108,6 +1151,156 @@ func (o *WorkItemFilterApiModel) SetLayers(v []string) {
 	o.Layers = v
 }
 
+// GetLayerSources returns the LayerSources field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemFilterApiModel) GetLayerSources() []LayerSource {
+	if o == nil {
+		var ret []LayerSource
+		return ret
+	}
+	return o.LayerSources
+}
+
+// GetLayerSourcesOk returns a tuple with the LayerSources field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemFilterApiModel) GetLayerSourcesOk() ([]LayerSource, bool) {
+	if o == nil || IsNil(o.LayerSources) {
+		return nil, false
+	}
+	return o.LayerSources, true
+}
+
+// HasLayerSources returns a boolean if a field has been set.
+func (o *WorkItemFilterApiModel) HasLayerSources() bool {
+	if o != nil && !IsNil(o.LayerSources) {
+		return true
+	}
+
+	return false
+}
+
+// SetLayerSources gets a reference to the given []LayerSource and assigns it to the LayerSources field.
+func (o *WorkItemFilterApiModel) SetLayerSources(v []LayerSource) {
+	o.LayerSources = v
+}
+
+// GetExternalId returns the ExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemFilterApiModel) GetExternalId() string {
+	if o == nil || IsNil(o.ExternalId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalId.Get()
+}
+
+// GetExternalIdOk returns a tuple with the ExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemFilterApiModel) GetExternalIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExternalId.Get(), o.ExternalId.IsSet()
+}
+
+// HasExternalId returns a boolean if a field has been set.
+func (o *WorkItemFilterApiModel) HasExternalId() bool {
+	if o != nil && o.ExternalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalId gets a reference to the given NullableString and assigns it to the ExternalId field.
+func (o *WorkItemFilterApiModel) SetExternalId(v string) {
+	o.ExternalId.Set(&v)
+}
+// SetExternalIdNil sets the value for ExternalId to be an explicit nil
+func (o *WorkItemFilterApiModel) SetExternalIdNil() {
+	o.ExternalId.Set(nil)
+}
+
+// UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
+func (o *WorkItemFilterApiModel) UnsetExternalId() {
+	o.ExternalId.Unset()
+}
+
+// GetParameterNames returns the ParameterNames field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemFilterApiModel) GetParameterNames() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.ParameterNames
+}
+
+// GetParameterNamesOk returns a tuple with the ParameterNames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemFilterApiModel) GetParameterNamesOk() ([]string, bool) {
+	if o == nil || IsNil(o.ParameterNames) {
+		return nil, false
+	}
+	return o.ParameterNames, true
+}
+
+// HasParameterNames returns a boolean if a field has been set.
+func (o *WorkItemFilterApiModel) HasParameterNames() bool {
+	if o != nil && !IsNil(o.ParameterNames) {
+		return true
+	}
+
+	return false
+}
+
+// SetParameterNames gets a reference to the given []string and assigns it to the ParameterNames field.
+func (o *WorkItemFilterApiModel) SetParameterNames(v []string) {
+	o.ParameterNames = v
+}
+
+// GetInquiryFilter returns the InquiryFilter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemFilterApiModel) GetInquiryFilter() IFilter {
+	if o == nil || IsNil(o.InquiryFilter.Get()) {
+		var ret IFilter
+		return ret
+	}
+	return *o.InquiryFilter.Get()
+}
+
+// GetInquiryFilterOk returns a tuple with the InquiryFilter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemFilterApiModel) GetInquiryFilterOk() (*IFilter, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InquiryFilter.Get(), o.InquiryFilter.IsSet()
+}
+
+// HasInquiryFilter returns a boolean if a field has been set.
+func (o *WorkItemFilterApiModel) HasInquiryFilter() bool {
+	if o != nil && o.InquiryFilter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInquiryFilter gets a reference to the given NullableIFilter and assigns it to the InquiryFilter field.
+func (o *WorkItemFilterApiModel) SetInquiryFilter(v IFilter) {
+	o.InquiryFilter.Set(&v)
+}
+// SetInquiryFilterNil sets the value for InquiryFilter to be an explicit nil
+func (o *WorkItemFilterApiModel) SetInquiryFilterNil() {
+	o.InquiryFilter.Set(nil)
+}
+
+// UnsetInquiryFilter ensures that no value is present for InquiryFilter, not even an explicit nil
+func (o *WorkItemFilterApiModel) UnsetInquiryFilter() {
+	o.InquiryFilter.Unset()
+}
+
 func (o WorkItemFilterApiModel) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1147,6 +1340,9 @@ func (o WorkItemFilterApiModel) ToMap() (map[string]interface{}, error) {
 	}
 	if o.SectionIds != nil {
 		toSerialize["sectionIds"] = o.SectionIds
+	}
+	if o.NamespaceIds != nil {
+		toSerialize["namespaceIds"] = o.NamespaceIds
 	}
 	if o.CreatedByIds != nil {
 		toSerialize["createdByIds"] = o.CreatedByIds
@@ -1201,6 +1397,18 @@ func (o WorkItemFilterApiModel) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Layers != nil {
 		toSerialize["layers"] = o.Layers
+	}
+	if o.LayerSources != nil {
+		toSerialize["layerSources"] = o.LayerSources
+	}
+	if o.ExternalId.IsSet() {
+		toSerialize["externalId"] = o.ExternalId.Get()
+	}
+	if o.ParameterNames != nil {
+		toSerialize["parameterNames"] = o.ParameterNames
+	}
+	if o.InquiryFilter.IsSet() {
+		toSerialize["inquiryFilter"] = o.InquiryFilter.Get()
 	}
 	return toSerialize, nil
 }

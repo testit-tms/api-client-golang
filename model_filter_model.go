@@ -28,7 +28,7 @@ type FilterModel struct {
 	ModifiedById NullableString `json:"modifiedById,omitempty"`
 	Data NullableWorkItemSearchQueryModel `json:"data,omitempty"`
 	ProjectId string `json:"projectId"`
-	FieldsToShow interface{} `json:"fieldsToShow,omitempty"`
+	FieldsToShow interface{} `json:"fieldsToShow"`
 	Name string `json:"name"`
 	// Unique ID of the entity
 	Id string `json:"id"`
@@ -42,11 +42,12 @@ type _FilterModel FilterModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFilterModel(createdDate time.Time, createdById string, projectId string, name string, id string, isDeleted bool) *FilterModel {
+func NewFilterModel(createdDate time.Time, createdById string, projectId string, fieldsToShow interface{}, name string, id string, isDeleted bool) *FilterModel {
 	this := FilterModel{}
 	this.CreatedDate = createdDate
 	this.CreatedById = createdById
 	this.ProjectId = projectId
+	this.FieldsToShow = fieldsToShow
 	this.Name = name
 	this.Id = id
 	this.IsDeleted = isDeleted
@@ -259,16 +260,18 @@ func (o *FilterModel) SetProjectId(v string) {
 	o.ProjectId = v
 }
 
-// GetFieldsToShow returns the FieldsToShow field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetFieldsToShow returns the FieldsToShow field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *FilterModel) GetFieldsToShow() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.FieldsToShow
 }
 
-// GetFieldsToShowOk returns a tuple with the FieldsToShow field value if set, nil otherwise
+// GetFieldsToShowOk returns a tuple with the FieldsToShow field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *FilterModel) GetFieldsToShowOk() (*interface{}, bool) {
@@ -278,16 +281,7 @@ func (o *FilterModel) GetFieldsToShowOk() (*interface{}, bool) {
 	return &o.FieldsToShow, true
 }
 
-// HasFieldsToShow returns a boolean if a field has been set.
-func (o *FilterModel) HasFieldsToShow() bool {
-	if o != nil && !IsNil(o.FieldsToShow) {
-		return true
-	}
-
-	return false
-}
-
-// SetFieldsToShow gets a reference to the given interface{} and assigns it to the FieldsToShow field.
+// SetFieldsToShow sets field value
 func (o *FilterModel) SetFieldsToShow(v interface{}) {
 	o.FieldsToShow = v
 }
@@ -403,6 +397,7 @@ func (o *FilterModel) UnmarshalJSON(data []byte) (err error) {
 		"createdDate",
 		"createdById",
 		"projectId",
+		"fieldsToShow",
 		"name",
 		"id",
 		"isDeleted",

@@ -53,6 +53,8 @@ type APIClient struct {
 
 	AutoTestsAPI *AutoTestsAPIService
 
+	AutoTestsProjectAPI *AutoTestsProjectAPIService
+
 	BackgroundJobsAPI *BackgroundJobsAPIService
 
 	ConfigurationParametersAPI *ConfigurationParametersAPIService
@@ -138,6 +140,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	// API Services
 	c.AttachmentsAPI = (*AttachmentsAPIService)(&c.common)
 	c.AutoTestsAPI = (*AutoTestsAPIService)(&c.common)
+	c.AutoTestsProjectAPI = (*AutoTestsProjectAPIService)(&c.common)
 	c.BackgroundJobsAPI = (*BackgroundJobsAPIService)(&c.common)
 	c.ConfigurationParametersAPI = (*ConfigurationParametersAPIService)(&c.common)
 	c.ConfigurationsAPI = (*ConfigurationsAPIService)(&c.common)

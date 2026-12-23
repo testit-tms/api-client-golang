@@ -455,7 +455,7 @@ import (
 
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Unique or global Id of project
-	operation := []openapiclient.Operation{*openapiclient.NewOperation()} // []Operation |  (optional)
+	operation := []openapiclient.Operation{*openapiclient.NewOperation(interface{}(123))} // []Operation |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1232,7 +1232,7 @@ import (
 )
 
 func main() {
-	createProjectApiModel := *openapiclient.NewCreateProjectApiModel("Name_example") // CreateProjectApiModel |  (optional)
+	createProjectApiModel := *openapiclient.NewCreateProjectApiModel("Name_example", openapiclient.TestStrategy("Manual"), openapiclient.TestCaseCoverageMode("SingleAutoTestCase")) // CreateProjectApiModel |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1749,7 +1749,7 @@ import (
 )
 
 func main() {
-	updateProjectApiModel := *openapiclient.NewUpdateProjectApiModel("Id_example", "Name_example") // UpdateProjectApiModel |  (optional)
+	updateProjectApiModel := *openapiclient.NewUpdateProjectApiModel("Id_example", "Name_example", openapiclient.TestStrategy("Manual"), openapiclient.TestCaseCoverageMode("SingleAutoTestCase")) // UpdateProjectApiModel |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

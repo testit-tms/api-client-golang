@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Title** | Pointer to **NullableString** | Name of the autotest in autotest&#39;s card | [optional] 
 **Description** | Pointer to **NullableString** | Description of the autotest in autotest&#39;s card | [optional] 
 **IsFlaky** | Pointer to **NullableBool** | Indicates if the autotest is marked as flaky | [optional] 
+**Layer** | Pointer to [**NullableLayerApiModel**](LayerApiModel.md) | Layer of the autotest. Assigns layer by rules if omitted. | [optional] 
 **Steps** | Pointer to [**[]AutoTestStepApiModel**](AutoTestStepApiModel.md) | Collection of the autotest steps | [optional] 
 **Setup** | Pointer to [**[]AutoTestStepApiModel**](AutoTestStepApiModel.md) | Collection of the autotest setup steps | [optional] 
 **Teardown** | Pointer to [**[]AutoTestStepApiModel**](AutoTestStepApiModel.md) | Collection of the autotest teardown steps | [optional] 
@@ -313,6 +314,41 @@ HasIsFlaky returns a boolean if a field has been set.
 `func (o *AutoTestCreateApiModel) UnsetIsFlaky()`
 
 UnsetIsFlaky ensures that no value is present for IsFlaky, not even an explicit nil
+### GetLayer
+
+`func (o *AutoTestCreateApiModel) GetLayer() LayerApiModel`
+
+GetLayer returns the Layer field if non-nil, zero value otherwise.
+
+### GetLayerOk
+
+`func (o *AutoTestCreateApiModel) GetLayerOk() (*LayerApiModel, bool)`
+
+GetLayerOk returns a tuple with the Layer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLayer
+
+`func (o *AutoTestCreateApiModel) SetLayer(v LayerApiModel)`
+
+SetLayer sets Layer field to given value.
+
+### HasLayer
+
+`func (o *AutoTestCreateApiModel) HasLayer() bool`
+
+HasLayer returns a boolean if a field has been set.
+
+### SetLayerNil
+
+`func (o *AutoTestCreateApiModel) SetLayerNil(b bool)`
+
+ SetLayerNil sets the value for Layer to be an explicit nil
+
+### UnsetLayer
+`func (o *AutoTestCreateApiModel) UnsetLayer()`
+
+UnsetLayer ensures that no value is present for Layer, not even an explicit nil
 ### GetSteps
 
 `func (o *AutoTestCreateApiModel) GetSteps() []AutoTestStepApiModel`

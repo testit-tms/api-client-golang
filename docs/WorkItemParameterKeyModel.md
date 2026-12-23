@@ -5,12 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
+**IsDeleted** | **bool** | Indicates that the parameter is deleted | 
 
 ## Methods
 
 ### NewWorkItemParameterKeyModel
 
-`func NewWorkItemParameterKeyModel(id string, ) *WorkItemParameterKeyModel`
+`func NewWorkItemParameterKeyModel(id string, isDeleted bool, ) *WorkItemParameterKeyModel`
 
 NewWorkItemParameterKeyModel instantiates a new WorkItemParameterKeyModel object
 This constructor will assign default values to properties that have it defined,
@@ -43,6 +44,26 @@ and a boolean to check if the value has been set.
 `func (o *WorkItemParameterKeyModel) SetId(v string)`
 
 SetId sets Id field to given value.
+
+
+### GetIsDeleted
+
+`func (o *WorkItemParameterKeyModel) GetIsDeleted() bool`
+
+GetIsDeleted returns the IsDeleted field if non-nil, zero value otherwise.
+
+### GetIsDeletedOk
+
+`func (o *WorkItemParameterKeyModel) GetIsDeletedOk() (*bool, bool)`
+
+GetIsDeletedOk returns a tuple with the IsDeleted field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsDeleted
+
+`func (o *WorkItemParameterKeyModel) SetIsDeleted(v bool)`
+
+SetIsDeleted sets IsDeleted field to given value.
 
 
 

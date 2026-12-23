@@ -36,6 +36,8 @@ type AutoTestApiResult struct {
 	IsFlaky bool `json:"isFlaky"`
 	ExternalKey NullableString `json:"externalKey,omitempty"`
 	GlobalId int64 `json:"globalId"`
+	// Global identifier of the auto test case work item linked with the autotest
+	AutoTestCaseGlobalId NullableInt64 `json:"autoTestCaseGlobalId,omitempty"`
 	IsDeleted bool `json:"isDeleted"`
 	MustBeApproved bool `json:"mustBeApproved"`
 	CreatedDate time.Time `json:"createdDate"`
@@ -553,6 +555,48 @@ func (o *AutoTestApiResult) GetGlobalIdOk() (*int64, bool) {
 // SetGlobalId sets field value
 func (o *AutoTestApiResult) SetGlobalId(v int64) {
 	o.GlobalId = v
+}
+
+// GetAutoTestCaseGlobalId returns the AutoTestCaseGlobalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AutoTestApiResult) GetAutoTestCaseGlobalId() int64 {
+	if o == nil || IsNil(o.AutoTestCaseGlobalId.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.AutoTestCaseGlobalId.Get()
+}
+
+// GetAutoTestCaseGlobalIdOk returns a tuple with the AutoTestCaseGlobalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AutoTestApiResult) GetAutoTestCaseGlobalIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AutoTestCaseGlobalId.Get(), o.AutoTestCaseGlobalId.IsSet()
+}
+
+// HasAutoTestCaseGlobalId returns a boolean if a field has been set.
+func (o *AutoTestApiResult) HasAutoTestCaseGlobalId() bool {
+	if o != nil && o.AutoTestCaseGlobalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoTestCaseGlobalId gets a reference to the given NullableInt64 and assigns it to the AutoTestCaseGlobalId field.
+func (o *AutoTestApiResult) SetAutoTestCaseGlobalId(v int64) {
+	o.AutoTestCaseGlobalId.Set(&v)
+}
+// SetAutoTestCaseGlobalIdNil sets the value for AutoTestCaseGlobalId to be an explicit nil
+func (o *AutoTestApiResult) SetAutoTestCaseGlobalIdNil() {
+	o.AutoTestCaseGlobalId.Set(nil)
+}
+
+// UnsetAutoTestCaseGlobalId ensures that no value is present for AutoTestCaseGlobalId, not even an explicit nil
+func (o *AutoTestApiResult) UnsetAutoTestCaseGlobalId() {
+	o.AutoTestCaseGlobalId.Unset()
 }
 
 // GetIsDeleted returns the IsDeleted field value
@@ -1212,6 +1256,9 @@ func (o AutoTestApiResult) ToMap() (map[string]interface{}, error) {
 		toSerialize["externalKey"] = o.ExternalKey.Get()
 	}
 	toSerialize["globalId"] = o.GlobalId
+	if o.AutoTestCaseGlobalId.IsSet() {
+		toSerialize["autoTestCaseGlobalId"] = o.AutoTestCaseGlobalId.Get()
+	}
 	toSerialize["isDeleted"] = o.IsDeleted
 	toSerialize["mustBeApproved"] = o.MustBeApproved
 	toSerialize["createdDate"] = o.CreatedDate

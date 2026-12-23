@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **TestResults** | Pointer to [**NullableTestResultChangeViewModelChangedFieldViewModel**](TestResultChangeViewModelChangedFieldViewModel.md) |  | [optional] 
 **Locking** | Pointer to [**NullableBooleanChangedFieldViewModel**](BooleanChangedFieldViewModel.md) |  | [optional] 
 **HasAutomaticDurationTimer** | Pointer to [**NullableBooleanNullableChangedFieldViewModel**](BooleanNullableChangedFieldViewModel.md) |  | [optional] 
+**Url** | Pointer to [**NullableStringChangedFieldViewModel**](StringChangedFieldViewModel.md) |  | [optional] 
+**BindDefectsToExternalIssueEnabled** | Pointer to [**NullableBooleanNullableChangedFieldViewModel**](BooleanNullableChangedFieldViewModel.md) |  | [optional] 
 **Attributes** | Pointer to [**map[string]CustomAttributeChangeModel**](CustomAttributeChangeModel.md) |  | [optional] 
 
 ## Methods
@@ -457,6 +459,76 @@ HasHasAutomaticDurationTimer returns a boolean if a field has been set.
 `func (o *TestPlanChangedFieldsViewModel) UnsetHasAutomaticDurationTimer()`
 
 UnsetHasAutomaticDurationTimer ensures that no value is present for HasAutomaticDurationTimer, not even an explicit nil
+### GetUrl
+
+`func (o *TestPlanChangedFieldsViewModel) GetUrl() StringChangedFieldViewModel`
+
+GetUrl returns the Url field if non-nil, zero value otherwise.
+
+### GetUrlOk
+
+`func (o *TestPlanChangedFieldsViewModel) GetUrlOk() (*StringChangedFieldViewModel, bool)`
+
+GetUrlOk returns a tuple with the Url field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUrl
+
+`func (o *TestPlanChangedFieldsViewModel) SetUrl(v StringChangedFieldViewModel)`
+
+SetUrl sets Url field to given value.
+
+### HasUrl
+
+`func (o *TestPlanChangedFieldsViewModel) HasUrl() bool`
+
+HasUrl returns a boolean if a field has been set.
+
+### SetUrlNil
+
+`func (o *TestPlanChangedFieldsViewModel) SetUrlNil(b bool)`
+
+ SetUrlNil sets the value for Url to be an explicit nil
+
+### UnsetUrl
+`func (o *TestPlanChangedFieldsViewModel) UnsetUrl()`
+
+UnsetUrl ensures that no value is present for Url, not even an explicit nil
+### GetBindDefectsToExternalIssueEnabled
+
+`func (o *TestPlanChangedFieldsViewModel) GetBindDefectsToExternalIssueEnabled() BooleanNullableChangedFieldViewModel`
+
+GetBindDefectsToExternalIssueEnabled returns the BindDefectsToExternalIssueEnabled field if non-nil, zero value otherwise.
+
+### GetBindDefectsToExternalIssueEnabledOk
+
+`func (o *TestPlanChangedFieldsViewModel) GetBindDefectsToExternalIssueEnabledOk() (*BooleanNullableChangedFieldViewModel, bool)`
+
+GetBindDefectsToExternalIssueEnabledOk returns a tuple with the BindDefectsToExternalIssueEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBindDefectsToExternalIssueEnabled
+
+`func (o *TestPlanChangedFieldsViewModel) SetBindDefectsToExternalIssueEnabled(v BooleanNullableChangedFieldViewModel)`
+
+SetBindDefectsToExternalIssueEnabled sets BindDefectsToExternalIssueEnabled field to given value.
+
+### HasBindDefectsToExternalIssueEnabled
+
+`func (o *TestPlanChangedFieldsViewModel) HasBindDefectsToExternalIssueEnabled() bool`
+
+HasBindDefectsToExternalIssueEnabled returns a boolean if a field has been set.
+
+### SetBindDefectsToExternalIssueEnabledNil
+
+`func (o *TestPlanChangedFieldsViewModel) SetBindDefectsToExternalIssueEnabledNil(b bool)`
+
+ SetBindDefectsToExternalIssueEnabledNil sets the value for BindDefectsToExternalIssueEnabled to be an explicit nil
+
+### UnsetBindDefectsToExternalIssueEnabled
+`func (o *TestPlanChangedFieldsViewModel) UnsetBindDefectsToExternalIssueEnabled()`
+
+UnsetBindDefectsToExternalIssueEnabled ensures that no value is present for BindDefectsToExternalIssueEnabled, not even an explicit nil
 ### GetAttributes
 
 `func (o *TestPlanChangedFieldsViewModel) GetAttributes() map[string]CustomAttributeChangeModel`

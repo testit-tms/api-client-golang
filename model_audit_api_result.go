@@ -22,8 +22,11 @@ var _ MappedNullable = &AuditApiResult{}
 
 // AuditApiResult struct for AuditApiResult
 type AuditApiResult struct {
+	// Identifier of the user.
 	UserId string `json:"userId"`
+	// Name of the user. Absent when the user is not found.
 	UserName NullableString `json:"userName,omitempty"`
+	// Date and time of the audit entry.
 	DateTime time.Time `json:"dateTime"`
 }
 

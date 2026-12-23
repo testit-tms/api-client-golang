@@ -22,7 +22,7 @@
 | 5.7     | 3.6.4-tms-5.7   |
 | 5.8     | 3.7.0-tms-5.8   |
 | 6.0     | 3.7.2-tms-6.0   |
-| Cloud   | 3.7.0 +         |
+| Cloud   | 3.7.1 +         |
 
 1. For current versions, see the releases tab. 
 2. Starting with 5.2, we have added a TMS postscript, which means that the utility is compatible with a specific enterprise version. 
@@ -105,6 +105,7 @@ Class | Method | HTTP request | Description
 *AutoTestsAPI* | [**LinkAutoTestToWorkItem**](docs/AutoTestsAPI.md#linkautotesttoworkitem) | **Post** /api/v2/autoTests/{id}/workItems | Link autotest with work items
 *AutoTestsAPI* | [**UpdateAutoTest**](docs/AutoTestsAPI.md#updateautotest) | **Put** /api/v2/autoTests | Update autotest
 *AutoTestsAPI* | [**UpdateMultiple**](docs/AutoTestsAPI.md#updatemultiple) | **Put** /api/v2/autoTests/bulk | Update multiple autotests
+*AutoTestsProjectAPI* | [**ApiV2ProjectsProjectIdAutoTestsImportPost**](docs/AutoTestsProjectAPI.md#apiv2projectsprojectidautotestsimportpost) | **Post** /api/v2/projects/{projectId}/auto-tests/import | Schedules import of auto tests JUnit XML report.
 *BackgroundJobsAPI* | [**ApiV2BackgroundJobsCompletedDelete**](docs/BackgroundJobsAPI.md#apiv2backgroundjobscompleteddelete) | **Delete** /api/v2/backgroundJobs/completed | Delete all completed background jobs
 *BackgroundJobsAPI* | [**ApiV2BackgroundJobsGet**](docs/BackgroundJobsAPI.md#apiv2backgroundjobsget) | **Get** /api/v2/backgroundJobs | 
 *BackgroundJobsAPI* | [**ApiV2BackgroundJobsIdCancelPost**](docs/BackgroundJobsAPI.md#apiv2backgroundjobsidcancelpost) | **Post** /api/v2/backgroundJobs/{id}/cancel | Cancel current user background job
@@ -236,8 +237,6 @@ Class | Method | HTTP request | Description
 *TagsAPI* | [**ApiV2TagsPut**](docs/TagsAPI.md#apiv2tagsput) | **Put** /api/v2/tags | Update tag
 *TagsAPI* | [**ApiV2TagsSearchGet**](docs/TagsAPI.md#apiv2tagssearchget) | **Get** /api/v2/tags/search | Search tags
 *TagsAPI* | [**ApiV2TagsTestPlansTagsGet**](docs/TagsAPI.md#apiv2tagstestplanstagsget) | **Get** /api/v2/tags/testPlansTags | Get all Tags that are used in TestPlans
-*TestPlansAPI* | [**AddTestPointsWithSections**](docs/TestPlansAPI.md#addtestpointswithsections) | **Post** /api/v2/testPlans/{id}/test-points/withSections | Add test-points to TestPlan with sections
-*TestPlansAPI* | [**AddWorkItemsWithSections**](docs/TestPlansAPI.md#addworkitemswithsections) | **Post** /api/v2/testPlans/{id}/workItems/withSections | Add WorkItems to TestPlan with Sections as TestSuites
 *TestPlansAPI* | [**ApiV2TestPlansIdAnalyticsGet**](docs/TestPlansAPI.md#apiv2testplansidanalyticsget) | **Get** /api/v2/testPlans/{id}/analytics | Get analytics by TestPlan
 *TestPlansAPI* | [**ApiV2TestPlansIdAutobalancePost**](docs/TestPlansAPI.md#apiv2testplansidautobalancepost) | **Post** /api/v2/testPlans/{id}/autobalance | Distribute test points between the users
 *TestPlansAPI* | [**ApiV2TestPlansIdConfigurationsGet**](docs/TestPlansAPI.md#apiv2testplansidconfigurationsget) | **Get** /api/v2/testPlans/{id}/configurations | Get TestPlan configurations
@@ -247,7 +246,6 @@ Class | Method | HTTP request | Description
 *TestPlansAPI* | [**ApiV2TestPlansIdLinksGet**](docs/TestPlansAPI.md#apiv2testplansidlinksget) | **Get** /api/v2/testPlans/{id}/links | Get Links of TestPlan
 *TestPlansAPI* | [**ApiV2TestPlansIdPatch**](docs/TestPlansAPI.md#apiv2testplansidpatch) | **Patch** /api/v2/testPlans/{id} | Patch test plan
 *TestPlansAPI* | [**ApiV2TestPlansIdSummariesGet**](docs/TestPlansAPI.md#apiv2testplansidsummariesget) | **Get** /api/v2/testPlans/{id}/summaries | Get summary by TestPlan
-*TestPlansAPI* | [**ApiV2TestPlansIdTestPointsLastResultsGet**](docs/TestPlansAPI.md#apiv2testplansidtestpointslastresultsget) | **Get** /api/v2/testPlans/{id}/testPoints/lastResults | Get TestPoints with last result from TestPlan
 *TestPlansAPI* | [**ApiV2TestPlansIdTestPointsResetPost**](docs/TestPlansAPI.md#apiv2testplansidtestpointsresetpost) | **Post** /api/v2/testPlans/{id}/testPoints/reset | Reset TestPoints status of TestPlan
 *TestPlansAPI* | [**ApiV2TestPlansIdTestPointsTesterDelete**](docs/TestPlansAPI.md#apiv2testplansidtestpointstesterdelete) | **Delete** /api/v2/testPlans/{id}/testPoints/tester | Unassign users from multiple test points
 *TestPlansAPI* | [**ApiV2TestPlansIdTestPointsTesterUserIdPost**](docs/TestPlansAPI.md#apiv2testplansidtestpointstesteruseridpost) | **Post** /api/v2/testPlans/{id}/testPoints/tester/{userId} | Assign user as a tester to multiple test points
@@ -399,8 +397,8 @@ Class | Method | HTTP request | Description
  - [ActionUpdate](docs/ActionUpdate.md)
  - [ApiExternalServiceCategory](docs/ApiExternalServiceCategory.md)
  - [AssignAttachmentApiModel](docs/AssignAttachmentApiModel.md)
- - [AssignAutoTestCaseIdApiModel](docs/AssignAutoTestCaseIdApiModel.md)
  - [AssignIterationApiModel](docs/AssignIterationApiModel.md)
+ - [AssignRelatedTestCaseIdApiModel](docs/AssignRelatedTestCaseIdApiModel.md)
  - [AttachmentApiResult](docs/AttachmentApiResult.md)
  - [AttachmentChangeViewModel](docs/AttachmentChangeViewModel.md)
  - [AttachmentChangeViewModelArrayChangedFieldViewModel](docs/AttachmentChangeViewModelArrayChangedFieldViewModel.md)
@@ -414,8 +412,8 @@ Class | Method | HTTP request | Description
  - [AutoTestAverageDurationApiResult](docs/AutoTestAverageDurationApiResult.md)
  - [AutoTestBulkDeleteApiModel](docs/AutoTestBulkDeleteApiModel.md)
  - [AutoTestBulkDeleteApiResult](docs/AutoTestBulkDeleteApiResult.md)
- - [AutoTestCaseApiModel](docs/AutoTestCaseApiModel.md)
- - [AutoTestCaseResult](docs/AutoTestCaseResult.md)
+ - [AutoTestCase](docs/AutoTestCase.md)
+ - [AutoTestCaseModel](docs/AutoTestCaseModel.md)
  - [AutoTestChangeViewModel](docs/AutoTestChangeViewModel.md)
  - [AutoTestChangeViewModelArrayChangedFieldViewModel](docs/AutoTestChangeViewModelArrayChangedFieldViewModel.md)
  - [AutoTestClassCountApiModel](docs/AutoTestClassCountApiModel.md)
@@ -425,6 +423,7 @@ Class | Method | HTTP request | Description
  - [AutoTestFilterModel](docs/AutoTestFilterModel.md)
  - [AutoTestFlakyBulkApiModel](docs/AutoTestFlakyBulkApiModel.md)
  - [AutoTestIdModel](docs/AutoTestIdModel.md)
+ - [AutoTestLayerModel](docs/AutoTestLayerModel.md)
  - [AutoTestModel](docs/AutoTestModel.md)
  - [AutoTestModelV2GetModel](docs/AutoTestModelV2GetModel.md)
  - [AutoTestNamespaceApiResult](docs/AutoTestNamespaceApiResult.md)
@@ -464,6 +463,7 @@ Class | Method | HTTP request | Description
  - [BackgroundJobType](docs/BackgroundJobType.md)
  - [BooleanChangedFieldViewModel](docs/BooleanChangedFieldViewModel.md)
  - [BooleanNullableChangedFieldViewModel](docs/BooleanNullableChangedFieldViewModel.md)
+ - [CloneTestPlanApiModel](docs/CloneTestPlanApiModel.md)
  - [CollectionFilter](docs/CollectionFilter.md)
  - [CollectionOperator](docs/CollectionOperator.md)
  - [CompositeFilter](docs/CompositeFilter.md)
@@ -510,7 +510,6 @@ Class | Method | HTTP request | Description
  - [CreateTestStatusApiModel](docs/CreateTestStatusApiModel.md)
  - [CreateWorkItemApiModel](docs/CreateWorkItemApiModel.md)
  - [CreateWorkItemCommentApiModel](docs/CreateWorkItemCommentApiModel.md)
- - [CreateWorkItemPreviewsApiModel](docs/CreateWorkItemPreviewsApiModel.md)
  - [CreateWorkflowApiModel](docs/CreateWorkflowApiModel.md)
  - [CustomAttributeApiResult](docs/CustomAttributeApiResult.md)
  - [CustomAttributeChangeModel](docs/CustomAttributeChangeModel.md)
@@ -575,8 +574,6 @@ Class | Method | HTTP request | Description
  - [Filter](docs/Filter.md)
  - [FilterModel](docs/FilterModel.md)
  - [FilterOperator](docs/FilterOperator.md)
- - [GenerateWorkItemPreviewsApiModel](docs/GenerateWorkItemPreviewsApiModel.md)
- - [GenerateWorkItemPreviewsApiResult](docs/GenerateWorkItemPreviewsApiResult.md)
  - [GetAIServiceModelsApiModel](docs/GetAIServiceModelsApiModel.md)
  - [GetExternalFormApiResult](docs/GetExternalFormApiResult.md)
  - [GetExternalIssueSuggestionsApiModel](docs/GetExternalIssueSuggestionsApiModel.md)
@@ -642,8 +639,6 @@ Class | Method | HTTP request | Description
  - [ParametersFilterApiModel](docs/ParametersFilterApiModel.md)
  - [PeriodViewModel](docs/PeriodViewModel.md)
  - [PeriodViewModelChangedFieldViewModel](docs/PeriodViewModelChangedFieldViewModel.md)
- - [PreviewsIssueLinkApiModel](docs/PreviewsIssueLinkApiModel.md)
- - [PreviewsIssueLinkApiResult](docs/PreviewsIssueLinkApiResult.md)
  - [ProblemDetails](docs/ProblemDetails.md)
  - [ProjectApiResult](docs/ProjectApiResult.md)
  - [ProjectAttributesFilterModel](docs/ProjectAttributesFilterModel.md)
@@ -671,6 +666,10 @@ Class | Method | HTTP request | Description
  - [ProjectType](docs/ProjectType.md)
  - [ProjectTypeModel](docs/ProjectTypeModel.md)
  - [ProjectsFilterModel](docs/ProjectsFilterModel.md)
+ - [RelatedTestCaseApiModel](docs/RelatedTestCaseApiModel.md)
+ - [RelatedTestCaseResult](docs/RelatedTestCaseResult.md)
+ - [RelatedWorkItemChangeViewModel](docs/RelatedWorkItemChangeViewModel.md)
+ - [RelatedWorkItemChangeViewModelArrayChangedFieldViewModel](docs/RelatedWorkItemChangeViewModelArrayChangedFieldViewModel.md)
  - [ReplaceProjectExternalServiceApiModel](docs/ReplaceProjectExternalServiceApiModel.md)
  - [RequestType](docs/RequestType.md)
  - [RequestTypeApiModel](docs/RequestTypeApiModel.md)
@@ -718,6 +717,7 @@ Class | Method | HTTP request | Description
  - [TagShortApiResult](docs/TagShortApiResult.md)
  - [TagsExtractionApiModel](docs/TagsExtractionApiModel.md)
  - [TagsFilterApiModel](docs/TagsFilterApiModel.md)
+ - [TestCaseCoverageMode](docs/TestCaseCoverageMode.md)
  - [TestPlanApiResult](docs/TestPlanApiResult.md)
  - [TestPlanChangeModel](docs/TestPlanChangeModel.md)
  - [TestPlanChangedFieldsViewModel](docs/TestPlanChangedFieldsViewModel.md)
@@ -776,7 +776,6 @@ Class | Method | HTTP request | Description
  - [TestPointShortModel](docs/TestPointShortModel.md)
  - [TestPointShortResponseModel](docs/TestPointShortResponseModel.md)
  - [TestPointStatus](docs/TestPointStatus.md)
- - [TestPointWithLastResultResponseModel](docs/TestPointWithLastResultResponseModel.md)
  - [TestPointsExtractionModel](docs/TestPointsExtractionModel.md)
  - [TestResultApiResult](docs/TestResultApiResult.md)
  - [TestResultChangeViewModel](docs/TestResultChangeViewModel.md)
@@ -827,6 +826,7 @@ Class | Method | HTTP request | Description
  - [TestStatusModel](docs/TestStatusModel.md)
  - [TestStatusShortApiResult](docs/TestStatusShortApiResult.md)
  - [TestStatusType](docs/TestStatusType.md)
+ - [TestStrategy](docs/TestStrategy.md)
  - [TestSuiteApiResult](docs/TestSuiteApiResult.md)
  - [TestSuiteChangeViewModel](docs/TestSuiteChangeViewModel.md)
  - [TestSuiteChangeViewModelChangedFieldViewModel](docs/TestSuiteChangeViewModelChangedFieldViewModel.md)
@@ -912,8 +912,6 @@ Class | Method | HTTP request | Description
  - [WorkItemParameterKeyApiModel](docs/WorkItemParameterKeyApiModel.md)
  - [WorkItemParameterKeyApiResult](docs/WorkItemParameterKeyApiResult.md)
  - [WorkItemParameterKeyModel](docs/WorkItemParameterKeyModel.md)
- - [WorkItemPreviewApiModel](docs/WorkItemPreviewApiModel.md)
- - [WorkItemPreviewStepApiModel](docs/WorkItemPreviewStepApiModel.md)
  - [WorkItemPriority](docs/WorkItemPriority.md)
  - [WorkItemPriorityApiModel](docs/WorkItemPriorityApiModel.md)
  - [WorkItemPriorityModel](docs/WorkItemPriorityModel.md)

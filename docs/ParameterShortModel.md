@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Id** | **string** |  | 
 **SharedStepId** | Pointer to **NullableString** |  | [optional] 
 **ParameterKeyId** | **string** |  | 
+**IsDeleted** | **bool** | Indicates that the parameter option is deleted | 
 **Value** | **string** | Value of the parameter | 
 **Name** | **string** | Key of the parameter | 
 **ProjectIds** | **[]string** |  | 
@@ -15,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewParameterShortModel
 
-`func NewParameterShortModel(id string, parameterKeyId string, value string, name string, projectIds []string, ) *ParameterShortModel`
+`func NewParameterShortModel(id string, parameterKeyId string, isDeleted bool, value string, name string, projectIds []string, ) *ParameterShortModel`
 
 NewParameterShortModel instantiates a new ParameterShortModel object
 This constructor will assign default values to properties that have it defined,
@@ -103,6 +104,26 @@ and a boolean to check if the value has been set.
 `func (o *ParameterShortModel) SetParameterKeyId(v string)`
 
 SetParameterKeyId sets ParameterKeyId field to given value.
+
+
+### GetIsDeleted
+
+`func (o *ParameterShortModel) GetIsDeleted() bool`
+
+GetIsDeleted returns the IsDeleted field if non-nil, zero value otherwise.
+
+### GetIsDeletedOk
+
+`func (o *ParameterShortModel) GetIsDeletedOk() (*bool, bool)`
+
+GetIsDeletedOk returns a tuple with the IsDeleted field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsDeleted
+
+`func (o *ParameterShortModel) SetIsDeleted(v bool)`
+
+SetIsDeleted sets IsDeleted field to given value.
 
 
 ### GetValue

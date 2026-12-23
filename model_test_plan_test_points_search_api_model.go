@@ -66,6 +66,8 @@ type TestPlanTestPointsSearchApiModel struct {
 	WorkItemModifiedDate NullableDateTimeRangeSelectorModel `json:"workItemModifiedDate,omitempty"`
 	// Specifies a work item last editor IDs to search for
 	WorkItemModifiedByIds []string `json:"workItemModifiedByIds,omitempty"`
+	// Specifies inquiry filter over result.
+	InquiryFilter NullableIFilter `json:"inquiryFilter,omitempty"`
 }
 
 // NewTestPlanTestPointsSearchApiModel instantiates a new TestPlanTestPointsSearchApiModel object
@@ -919,6 +921,48 @@ func (o *TestPlanTestPointsSearchApiModel) SetWorkItemModifiedByIds(v []string) 
 	o.WorkItemModifiedByIds = v
 }
 
+// GetInquiryFilter returns the InquiryFilter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TestPlanTestPointsSearchApiModel) GetInquiryFilter() IFilter {
+	if o == nil || IsNil(o.InquiryFilter.Get()) {
+		var ret IFilter
+		return ret
+	}
+	return *o.InquiryFilter.Get()
+}
+
+// GetInquiryFilterOk returns a tuple with the InquiryFilter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TestPlanTestPointsSearchApiModel) GetInquiryFilterOk() (*IFilter, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InquiryFilter.Get(), o.InquiryFilter.IsSet()
+}
+
+// HasInquiryFilter returns a boolean if a field has been set.
+func (o *TestPlanTestPointsSearchApiModel) HasInquiryFilter() bool {
+	if o != nil && o.InquiryFilter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInquiryFilter gets a reference to the given NullableIFilter and assigns it to the InquiryFilter field.
+func (o *TestPlanTestPointsSearchApiModel) SetInquiryFilter(v IFilter) {
+	o.InquiryFilter.Set(&v)
+}
+// SetInquiryFilterNil sets the value for InquiryFilter to be an explicit nil
+func (o *TestPlanTestPointsSearchApiModel) SetInquiryFilterNil() {
+	o.InquiryFilter.Set(nil)
+}
+
+// UnsetInquiryFilter ensures that no value is present for InquiryFilter, not even an explicit nil
+func (o *TestPlanTestPointsSearchApiModel) UnsetInquiryFilter() {
+	o.InquiryFilter.Unset()
+}
+
 func (o TestPlanTestPointsSearchApiModel) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -997,6 +1041,9 @@ func (o TestPlanTestPointsSearchApiModel) ToMap() (map[string]interface{}, error
 	}
 	if o.WorkItemModifiedByIds != nil {
 		toSerialize["workItemModifiedByIds"] = o.WorkItemModifiedByIds
+	}
+	if o.InquiryFilter.IsSet() {
+		toSerialize["inquiryFilter"] = o.InquiryFilter.Get()
 	}
 	return toSerialize, nil
 }

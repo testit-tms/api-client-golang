@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **HasAutomaticDurationTimer** | Pointer to **NullableBool** | Boolean flag defines if test plan has automatic duration timer | [optional] 
 **Attributes** | Pointer to **map[string]interface{}** | Key value pair of test plan custom attributes | [optional] 
 **Tags** | Pointer to [**[]TagApiModel**](TagApiModel.md) | Test plan tag names collection | [optional] 
+**Url** | Pointer to **NullableString** | Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them. | [optional] 
+**BindDefectsToExternalIssueEnabled** | Pointer to **NullableBool** | Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified. | [optional] 
 
 ## Methods
 
@@ -411,6 +413,76 @@ HasTags returns a boolean if a field has been set.
 `func (o *UpdateTestPlanApiModel) UnsetTags()`
 
 UnsetTags ensures that no value is present for Tags, not even an explicit nil
+### GetUrl
+
+`func (o *UpdateTestPlanApiModel) GetUrl() string`
+
+GetUrl returns the Url field if non-nil, zero value otherwise.
+
+### GetUrlOk
+
+`func (o *UpdateTestPlanApiModel) GetUrlOk() (*string, bool)`
+
+GetUrlOk returns a tuple with the Url field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUrl
+
+`func (o *UpdateTestPlanApiModel) SetUrl(v string)`
+
+SetUrl sets Url field to given value.
+
+### HasUrl
+
+`func (o *UpdateTestPlanApiModel) HasUrl() bool`
+
+HasUrl returns a boolean if a field has been set.
+
+### SetUrlNil
+
+`func (o *UpdateTestPlanApiModel) SetUrlNil(b bool)`
+
+ SetUrlNil sets the value for Url to be an explicit nil
+
+### UnsetUrl
+`func (o *UpdateTestPlanApiModel) UnsetUrl()`
+
+UnsetUrl ensures that no value is present for Url, not even an explicit nil
+### GetBindDefectsToExternalIssueEnabled
+
+`func (o *UpdateTestPlanApiModel) GetBindDefectsToExternalIssueEnabled() bool`
+
+GetBindDefectsToExternalIssueEnabled returns the BindDefectsToExternalIssueEnabled field if non-nil, zero value otherwise.
+
+### GetBindDefectsToExternalIssueEnabledOk
+
+`func (o *UpdateTestPlanApiModel) GetBindDefectsToExternalIssueEnabledOk() (*bool, bool)`
+
+GetBindDefectsToExternalIssueEnabledOk returns a tuple with the BindDefectsToExternalIssueEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBindDefectsToExternalIssueEnabled
+
+`func (o *UpdateTestPlanApiModel) SetBindDefectsToExternalIssueEnabled(v bool)`
+
+SetBindDefectsToExternalIssueEnabled sets BindDefectsToExternalIssueEnabled field to given value.
+
+### HasBindDefectsToExternalIssueEnabled
+
+`func (o *UpdateTestPlanApiModel) HasBindDefectsToExternalIssueEnabled() bool`
+
+HasBindDefectsToExternalIssueEnabled returns a boolean if a field has been set.
+
+### SetBindDefectsToExternalIssueEnabledNil
+
+`func (o *UpdateTestPlanApiModel) SetBindDefectsToExternalIssueEnabledNil(b bool)`
+
+ SetBindDefectsToExternalIssueEnabledNil sets the value for BindDefectsToExternalIssueEnabled to be an explicit nil
+
+### UnsetBindDefectsToExternalIssueEnabled
+`func (o *UpdateTestPlanApiModel) UnsetBindDefectsToExternalIssueEnabled()`
+
+UnsetBindDefectsToExternalIssueEnabled ensures that no value is present for BindDefectsToExternalIssueEnabled, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

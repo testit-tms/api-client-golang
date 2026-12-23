@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **PostconditionSteps** | Pointer to [**[]CreateStepApiModel**](CreateStepApiModel.md) | Set of postcondition steps that are executed after completing the main steps | [optional] 
 **Iterations** | Pointer to [**[]AssignIterationApiModel**](AssignIterationApiModel.md) | Set of iterations associated with the work item | [optional] 
 **AutoTests** | Pointer to [**[]AutoTestIdModel**](AutoTestIdModel.md) | Set of automated tests linked to the work item | [optional] 
+**RelatedWorkItems** | Pointer to [**[]AssignRelatedTestCaseIdApiModel**](AssignRelatedTestCaseIdApiModel.md) | Set of related test cases linked to the work item. If the current work item is manual test case, the field contains related auto test cases. If the current work item is auto test case, the field is ignored. | [optional] 
 **Attachments** | Pointer to [**[]AssignAttachmentApiModel**](AssignAttachmentApiModel.md) | Set of files attached to the work item | [optional] 
 **Links** | Pointer to [**[]CreateLinkApiModel**](CreateLinkApiModel.md) | Set of links related to the work item | [optional] 
 **Parameters** | Pointer to [**[]WorkItemParameterKeyApiModel**](WorkItemParameterKeyApiModel.md) | Set of parameter keys associated with the work item | [optional] 
@@ -477,6 +478,41 @@ HasAutoTests returns a boolean if a field has been set.
 `func (o *CreateWorkItemApiModel) UnsetAutoTests()`
 
 UnsetAutoTests ensures that no value is present for AutoTests, not even an explicit nil
+### GetRelatedWorkItems
+
+`func (o *CreateWorkItemApiModel) GetRelatedWorkItems() []AssignRelatedTestCaseIdApiModel`
+
+GetRelatedWorkItems returns the RelatedWorkItems field if non-nil, zero value otherwise.
+
+### GetRelatedWorkItemsOk
+
+`func (o *CreateWorkItemApiModel) GetRelatedWorkItemsOk() (*[]AssignRelatedTestCaseIdApiModel, bool)`
+
+GetRelatedWorkItemsOk returns a tuple with the RelatedWorkItems field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRelatedWorkItems
+
+`func (o *CreateWorkItemApiModel) SetRelatedWorkItems(v []AssignRelatedTestCaseIdApiModel)`
+
+SetRelatedWorkItems sets RelatedWorkItems field to given value.
+
+### HasRelatedWorkItems
+
+`func (o *CreateWorkItemApiModel) HasRelatedWorkItems() bool`
+
+HasRelatedWorkItems returns a boolean if a field has been set.
+
+### SetRelatedWorkItemsNil
+
+`func (o *CreateWorkItemApiModel) SetRelatedWorkItemsNil(b bool)`
+
+ SetRelatedWorkItemsNil sets the value for RelatedWorkItems to be an explicit nil
+
+### UnsetRelatedWorkItems
+`func (o *CreateWorkItemApiModel) UnsetRelatedWorkItems()`
+
+UnsetRelatedWorkItems ensures that no value is present for RelatedWorkItems, not even an explicit nil
 ### GetAttachments
 
 `func (o *CreateWorkItemApiModel) GetAttachments() []AssignAttachmentApiModel`

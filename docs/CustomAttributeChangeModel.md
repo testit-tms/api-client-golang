@@ -7,14 +7,14 @@ Name | Type | Description | Notes
 **Type** | Pointer to **NullableString** |  | [optional] 
 **OldAttributeName** | Pointer to **NullableString** |  | [optional] 
 **NewAttributeName** | Pointer to **NullableString** |  | [optional] 
-**OldValue** | Pointer to **interface{}** |  | [optional] 
-**NewValue** | Pointer to **interface{}** |  | [optional] 
+**OldValue** | **interface{}** |  | 
+**NewValue** | **interface{}** |  | 
 
 ## Methods
 
 ### NewCustomAttributeChangeModel
 
-`func NewCustomAttributeChangeModel() *CustomAttributeChangeModel`
+`func NewCustomAttributeChangeModel(oldValue interface{}, newValue interface{}, ) *CustomAttributeChangeModel`
 
 NewCustomAttributeChangeModel instantiates a new CustomAttributeChangeModel object
 This constructor will assign default values to properties that have it defined,
@@ -153,11 +153,6 @@ and a boolean to check if the value has been set.
 
 SetOldValue sets OldValue field to given value.
 
-### HasOldValue
-
-`func (o *CustomAttributeChangeModel) HasOldValue() bool`
-
-HasOldValue returns a boolean if a field has been set.
 
 ### SetOldValueNil
 
@@ -188,11 +183,6 @@ and a boolean to check if the value has been set.
 
 SetNewValue sets NewValue field to given value.
 
-### HasNewValue
-
-`func (o *CustomAttributeChangeModel) HasNewValue() bool`
-
-HasNewValue returns a boolean if a field has been set.
 
 ### SetNewValueNil
 

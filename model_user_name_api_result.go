@@ -21,7 +21,9 @@ var _ MappedNullable = &UserNameApiResult{}
 
 // UserNameApiResult struct for UserNameApiResult
 type UserNameApiResult struct {
+	// Identifier of the user.
 	Id string `json:"id"`
+	// Name of the user. Absent when the user is not found.
 	Name NullableString `json:"name,omitempty"`
 }
 

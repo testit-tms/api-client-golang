@@ -21,12 +21,12 @@ var _ MappedNullable = &WebhookResponse{}
 
 // WebhookResponse struct for WebhookResponse
 type WebhookResponse struct {
-	Uri NullableString `json:"uri,omitempty"`
+	Uri NullableString `json:"uri"`
 	StatusCode int32 `json:"statusCode"`
-	RequestBody NullableString `json:"requestBody,omitempty"`
-	RequestMeta string `json:"requestMeta"`
-	ResponseBody string `json:"responseBody"`
-	ResponseMeta string `json:"responseMeta"`
+	RequestBody NullableString `json:"requestBody"`
+	RequestMeta NullableString `json:"requestMeta"`
+	ResponseBody NullableString `json:"responseBody"`
+	ResponseMeta NullableString `json:"responseMeta"`
 }
 
 type _WebhookResponse WebhookResponse
@@ -35,9 +35,11 @@ type _WebhookResponse WebhookResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookResponse(statusCode int32, requestMeta string, responseBody string, responseMeta string) *WebhookResponse {
+func NewWebhookResponse(uri NullableString, statusCode int32, requestBody NullableString, requestMeta NullableString, responseBody NullableString, responseMeta NullableString) *WebhookResponse {
 	this := WebhookResponse{}
+	this.Uri = uri
 	this.StatusCode = statusCode
+	this.RequestBody = requestBody
 	this.RequestMeta = requestMeta
 	this.ResponseBody = responseBody
 	this.ResponseMeta = responseMeta
@@ -52,16 +54,18 @@ func NewWebhookResponseWithDefaults() *WebhookResponse {
 	return &this
 }
 
-// GetUri returns the Uri field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetUri returns the Uri field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *WebhookResponse) GetUri() string {
-	if o == nil || IsNil(o.Uri.Get()) {
+	if o == nil || o.Uri.Get() == nil {
 		var ret string
 		return ret
 	}
+
 	return *o.Uri.Get()
 }
 
-// GetUriOk returns a tuple with the Uri field value if set, nil otherwise
+// GetUriOk returns a tuple with the Uri field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WebhookResponse) GetUriOk() (*string, bool) {
@@ -71,27 +75,9 @@ func (o *WebhookResponse) GetUriOk() (*string, bool) {
 	return o.Uri.Get(), o.Uri.IsSet()
 }
 
-// HasUri returns a boolean if a field has been set.
-func (o *WebhookResponse) HasUri() bool {
-	if o != nil && o.Uri.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetUri gets a reference to the given NullableString and assigns it to the Uri field.
+// SetUri sets field value
 func (o *WebhookResponse) SetUri(v string) {
 	o.Uri.Set(&v)
-}
-// SetUriNil sets the value for Uri to be an explicit nil
-func (o *WebhookResponse) SetUriNil() {
-	o.Uri.Set(nil)
-}
-
-// UnsetUri ensures that no value is present for Uri, not even an explicit nil
-func (o *WebhookResponse) UnsetUri() {
-	o.Uri.Unset()
 }
 
 // GetStatusCode returns the StatusCode field value
@@ -118,16 +104,18 @@ func (o *WebhookResponse) SetStatusCode(v int32) {
 	o.StatusCode = v
 }
 
-// GetRequestBody returns the RequestBody field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetRequestBody returns the RequestBody field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *WebhookResponse) GetRequestBody() string {
-	if o == nil || IsNil(o.RequestBody.Get()) {
+	if o == nil || o.RequestBody.Get() == nil {
 		var ret string
 		return ret
 	}
+
 	return *o.RequestBody.Get()
 }
 
-// GetRequestBodyOk returns a tuple with the RequestBody field value if set, nil otherwise
+// GetRequestBodyOk returns a tuple with the RequestBody field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WebhookResponse) GetRequestBodyOk() (*string, bool) {
@@ -137,99 +125,87 @@ func (o *WebhookResponse) GetRequestBodyOk() (*string, bool) {
 	return o.RequestBody.Get(), o.RequestBody.IsSet()
 }
 
-// HasRequestBody returns a boolean if a field has been set.
-func (o *WebhookResponse) HasRequestBody() bool {
-	if o != nil && o.RequestBody.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRequestBody gets a reference to the given NullableString and assigns it to the RequestBody field.
+// SetRequestBody sets field value
 func (o *WebhookResponse) SetRequestBody(v string) {
 	o.RequestBody.Set(&v)
 }
-// SetRequestBodyNil sets the value for RequestBody to be an explicit nil
-func (o *WebhookResponse) SetRequestBodyNil() {
-	o.RequestBody.Set(nil)
-}
-
-// UnsetRequestBody ensures that no value is present for RequestBody, not even an explicit nil
-func (o *WebhookResponse) UnsetRequestBody() {
-	o.RequestBody.Unset()
-}
 
 // GetRequestMeta returns the RequestMeta field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *WebhookResponse) GetRequestMeta() string {
-	if o == nil {
+	if o == nil || o.RequestMeta.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.RequestMeta
+	return *o.RequestMeta.Get()
 }
 
 // GetRequestMetaOk returns a tuple with the RequestMeta field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WebhookResponse) GetRequestMetaOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.RequestMeta, true
+	return o.RequestMeta.Get(), o.RequestMeta.IsSet()
 }
 
 // SetRequestMeta sets field value
 func (o *WebhookResponse) SetRequestMeta(v string) {
-	o.RequestMeta = v
+	o.RequestMeta.Set(&v)
 }
 
 // GetResponseBody returns the ResponseBody field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *WebhookResponse) GetResponseBody() string {
-	if o == nil {
+	if o == nil || o.ResponseBody.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ResponseBody
+	return *o.ResponseBody.Get()
 }
 
 // GetResponseBodyOk returns a tuple with the ResponseBody field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WebhookResponse) GetResponseBodyOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ResponseBody, true
+	return o.ResponseBody.Get(), o.ResponseBody.IsSet()
 }
 
 // SetResponseBody sets field value
 func (o *WebhookResponse) SetResponseBody(v string) {
-	o.ResponseBody = v
+	o.ResponseBody.Set(&v)
 }
 
 // GetResponseMeta returns the ResponseMeta field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *WebhookResponse) GetResponseMeta() string {
-	if o == nil {
+	if o == nil || o.ResponseMeta.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ResponseMeta
+	return *o.ResponseMeta.Get()
 }
 
 // GetResponseMetaOk returns a tuple with the ResponseMeta field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WebhookResponse) GetResponseMetaOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ResponseMeta, true
+	return o.ResponseMeta.Get(), o.ResponseMeta.IsSet()
 }
 
 // SetResponseMeta sets field value
 func (o *WebhookResponse) SetResponseMeta(v string) {
-	o.ResponseMeta = v
+	o.ResponseMeta.Set(&v)
 }
 
 func (o WebhookResponse) MarshalJSON() ([]byte, error) {
@@ -242,16 +218,12 @@ func (o WebhookResponse) MarshalJSON() ([]byte, error) {
 
 func (o WebhookResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Uri.IsSet() {
-		toSerialize["uri"] = o.Uri.Get()
-	}
+	toSerialize["uri"] = o.Uri.Get()
 	toSerialize["statusCode"] = o.StatusCode
-	if o.RequestBody.IsSet() {
-		toSerialize["requestBody"] = o.RequestBody.Get()
-	}
-	toSerialize["requestMeta"] = o.RequestMeta
-	toSerialize["responseBody"] = o.ResponseBody
-	toSerialize["responseMeta"] = o.ResponseMeta
+	toSerialize["requestBody"] = o.RequestBody.Get()
+	toSerialize["requestMeta"] = o.RequestMeta.Get()
+	toSerialize["responseBody"] = o.ResponseBody.Get()
+	toSerialize["responseMeta"] = o.ResponseMeta.Get()
 	return toSerialize, nil
 }
 
@@ -260,7 +232,9 @@ func (o *WebhookResponse) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"uri",
 		"statusCode",
+		"requestBody",
 		"requestMeta",
 		"responseBody",
 		"responseMeta",

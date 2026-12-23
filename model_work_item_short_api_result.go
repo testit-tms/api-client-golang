@@ -66,7 +66,8 @@ type WorkItemShortApiResult struct {
 	IsDeleted bool `json:"isDeleted"`
 	// Array of tag names of Work Item
 	TagNames []string `json:"tagNames,omitempty"`
-	// Set of iterations related to Work Item
+	// Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations.
+	// Deprecated
 	Iterations []IterationApiResult `json:"iterations"`
 	// Set of links related to Work Item
 	Links []LinkShortApiResult `json:"links"`
@@ -730,6 +731,7 @@ func (o *WorkItemShortApiResult) SetTagNames(v []string) {
 }
 
 // GetIterations returns the Iterations field value
+// Deprecated
 func (o *WorkItemShortApiResult) GetIterations() []IterationApiResult {
 	if o == nil {
 		var ret []IterationApiResult
@@ -741,6 +743,7 @@ func (o *WorkItemShortApiResult) GetIterations() []IterationApiResult {
 
 // GetIterationsOk returns a tuple with the Iterations field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *WorkItemShortApiResult) GetIterationsOk() ([]IterationApiResult, bool) {
 	if o == nil {
 		return nil, false
@@ -749,6 +752,7 @@ func (o *WorkItemShortApiResult) GetIterationsOk() ([]IterationApiResult, bool) 
 }
 
 // SetIterations sets field value
+// Deprecated
 func (o *WorkItemShortApiResult) SetIterations(v []IterationApiResult) {
 	o.Iterations = v
 }

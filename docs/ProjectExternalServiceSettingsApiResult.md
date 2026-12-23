@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Settings** | Pointer to **interface{}** | External service settings | [optional] 
+**Settings** | **interface{}** | External service settings | 
 
 ## Methods
 
 ### NewProjectExternalServiceSettingsApiResult
 
-`func NewProjectExternalServiceSettingsApiResult() *ProjectExternalServiceSettingsApiResult`
+`func NewProjectExternalServiceSettingsApiResult(settings interface{}, ) *ProjectExternalServiceSettingsApiResult`
 
 NewProjectExternalServiceSettingsApiResult instantiates a new ProjectExternalServiceSettingsApiResult object
 This constructor will assign default values to properties that have it defined,
@@ -44,11 +44,6 @@ and a boolean to check if the value has been set.
 
 SetSettings sets Settings field to given value.
 
-### HasSettings
-
-`func (o *ProjectExternalServiceSettingsApiResult) HasSettings() bool`
-
-HasSettings returns a boolean if a field has been set.
 
 ### SetSettingsNil
 

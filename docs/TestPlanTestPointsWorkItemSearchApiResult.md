@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **Attributes** | **map[string]interface{}** |  | 
 **OrderRank** | Pointer to **NullableString** |  | [optional] 
 **IsAutomated** | **bool** |  | 
+**Type** | [**WorkItemEntityTypeApiModel**](WorkItemEntityTypeApiModel.md) |  | 
 **Name** | **string** |  | 
 **Priority** | [**WorkItemPriority**](WorkItemPriority.md) |  | 
 **Section** | [**TestPlanTestPointsSectionSearchApiResult**](TestPlanTestPointsSectionSearchApiResult.md) |  | 
@@ -26,7 +27,7 @@ Name | Type | Description | Notes
 
 ### NewTestPlanTestPointsWorkItemSearchApiResult
 
-`func NewTestPlanTestPointsWorkItemSearchApiResult(id string, globalId int64, versionId string, versionNumber int32, duration int64, state WorkItemState, tags []string, attributes map[string]interface{}, isAutomated bool, name string, priority WorkItemPriority, section TestPlanTestPointsSectionSearchApiResult, created AuditApiResult, ) *TestPlanTestPointsWorkItemSearchApiResult`
+`func NewTestPlanTestPointsWorkItemSearchApiResult(id string, globalId int64, versionId string, versionNumber int32, duration int64, state WorkItemState, tags []string, attributes map[string]interface{}, isAutomated bool, type_ WorkItemEntityTypeApiModel, name string, priority WorkItemPriority, section TestPlanTestPointsSectionSearchApiResult, created AuditApiResult, ) *TestPlanTestPointsWorkItemSearchApiResult`
 
 NewTestPlanTestPointsWorkItemSearchApiResult instantiates a new TestPlanTestPointsWorkItemSearchApiResult object
 This constructor will assign default values to properties that have it defined,
@@ -324,6 +325,26 @@ and a boolean to check if the value has been set.
 `func (o *TestPlanTestPointsWorkItemSearchApiResult) SetIsAutomated(v bool)`
 
 SetIsAutomated sets IsAutomated field to given value.
+
+
+### GetType
+
+`func (o *TestPlanTestPointsWorkItemSearchApiResult) GetType() WorkItemEntityTypeApiModel`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *TestPlanTestPointsWorkItemSearchApiResult) GetTypeOk() (*WorkItemEntityTypeApiModel, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *TestPlanTestPointsWorkItemSearchApiResult) SetType(v WorkItemEntityTypeApiModel)`
+
+SetType sets Type field to given value.
 
 
 ### GetName

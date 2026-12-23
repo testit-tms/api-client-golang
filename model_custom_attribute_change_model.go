@@ -12,6 +12,8 @@ package tmsclient
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the CustomAttributeChangeModel type satisfies the MappedNullable interface at compile time
@@ -22,16 +24,20 @@ type CustomAttributeChangeModel struct {
 	Type NullableString `json:"type,omitempty"`
 	OldAttributeName NullableString `json:"oldAttributeName,omitempty"`
 	NewAttributeName NullableString `json:"newAttributeName,omitempty"`
-	OldValue interface{} `json:"oldValue,omitempty"`
-	NewValue interface{} `json:"newValue,omitempty"`
+	OldValue interface{} `json:"oldValue"`
+	NewValue interface{} `json:"newValue"`
 }
+
+type _CustomAttributeChangeModel CustomAttributeChangeModel
 
 // NewCustomAttributeChangeModel instantiates a new CustomAttributeChangeModel object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCustomAttributeChangeModel() *CustomAttributeChangeModel {
+func NewCustomAttributeChangeModel(oldValue interface{}, newValue interface{}) *CustomAttributeChangeModel {
 	this := CustomAttributeChangeModel{}
+	this.OldValue = oldValue
+	this.NewValue = newValue
 	return &this
 }
 
@@ -169,16 +175,18 @@ func (o *CustomAttributeChangeModel) UnsetNewAttributeName() {
 	o.NewAttributeName.Unset()
 }
 
-// GetOldValue returns the OldValue field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetOldValue returns the OldValue field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *CustomAttributeChangeModel) GetOldValue() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.OldValue
 }
 
-// GetOldValueOk returns a tuple with the OldValue field value if set, nil otherwise
+// GetOldValueOk returns a tuple with the OldValue field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CustomAttributeChangeModel) GetOldValueOk() (*interface{}, bool) {
@@ -188,30 +196,23 @@ func (o *CustomAttributeChangeModel) GetOldValueOk() (*interface{}, bool) {
 	return &o.OldValue, true
 }
 
-// HasOldValue returns a boolean if a field has been set.
-func (o *CustomAttributeChangeModel) HasOldValue() bool {
-	if o != nil && !IsNil(o.OldValue) {
-		return true
-	}
-
-	return false
-}
-
-// SetOldValue gets a reference to the given interface{} and assigns it to the OldValue field.
+// SetOldValue sets field value
 func (o *CustomAttributeChangeModel) SetOldValue(v interface{}) {
 	o.OldValue = v
 }
 
-// GetNewValue returns the NewValue field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetNewValue returns the NewValue field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *CustomAttributeChangeModel) GetNewValue() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.NewValue
 }
 
-// GetNewValueOk returns a tuple with the NewValue field value if set, nil otherwise
+// GetNewValueOk returns a tuple with the NewValue field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CustomAttributeChangeModel) GetNewValueOk() (*interface{}, bool) {
@@ -221,16 +222,7 @@ func (o *CustomAttributeChangeModel) GetNewValueOk() (*interface{}, bool) {
 	return &o.NewValue, true
 }
 
-// HasNewValue returns a boolean if a field has been set.
-func (o *CustomAttributeChangeModel) HasNewValue() bool {
-	if o != nil && !IsNil(o.NewValue) {
-		return true
-	}
-
-	return false
-}
-
-// SetNewValue gets a reference to the given interface{} and assigns it to the NewValue field.
+// SetNewValue sets field value
 func (o *CustomAttributeChangeModel) SetNewValue(v interface{}) {
 	o.NewValue = v
 }
@@ -261,6 +253,44 @@ func (o CustomAttributeChangeModel) ToMap() (map[string]interface{}, error) {
 		toSerialize["newValue"] = o.NewValue
 	}
 	return toSerialize, nil
+}
+
+func (o *CustomAttributeChangeModel) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"oldValue",
+		"newValue",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varCustomAttributeChangeModel := _CustomAttributeChangeModel{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varCustomAttributeChangeModel)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CustomAttributeChangeModel(varCustomAttributeChangeModel)
+
+	return err
 }
 
 type NullableCustomAttributeChangeModel struct {

@@ -33,6 +33,7 @@ type TestPlanTestPointsWorkItemSearchApiResult struct {
 	Attributes map[string]interface{} `json:"attributes"`
 	OrderRank NullableString `json:"orderRank,omitempty"`
 	IsAutomated bool `json:"isAutomated"`
+	Type WorkItemEntityTypeApiModel `json:"type"`
 	Name string `json:"name"`
 	Priority WorkItemPriority `json:"priority"`
 	Section TestPlanTestPointsSectionSearchApiResult `json:"section"`
@@ -46,7 +47,7 @@ type _TestPlanTestPointsWorkItemSearchApiResult TestPlanTestPointsWorkItemSearch
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTestPlanTestPointsWorkItemSearchApiResult(id string, globalId int64, versionId string, versionNumber int32, duration int64, state WorkItemState, tags []string, attributes map[string]interface{}, isAutomated bool, name string, priority WorkItemPriority, section TestPlanTestPointsSectionSearchApiResult, created AuditApiResult) *TestPlanTestPointsWorkItemSearchApiResult {
+func NewTestPlanTestPointsWorkItemSearchApiResult(id string, globalId int64, versionId string, versionNumber int32, duration int64, state WorkItemState, tags []string, attributes map[string]interface{}, isAutomated bool, type_ WorkItemEntityTypeApiModel, name string, priority WorkItemPriority, section TestPlanTestPointsSectionSearchApiResult, created AuditApiResult) *TestPlanTestPointsWorkItemSearchApiResult {
 	this := TestPlanTestPointsWorkItemSearchApiResult{}
 	this.Id = id
 	this.GlobalId = globalId
@@ -57,6 +58,7 @@ func NewTestPlanTestPointsWorkItemSearchApiResult(id string, globalId int64, ver
 	this.Tags = tags
 	this.Attributes = attributes
 	this.IsAutomated = isAutomated
+	this.Type = type_
 	this.Name = name
 	this.Priority = priority
 	this.Section = section
@@ -414,6 +416,30 @@ func (o *TestPlanTestPointsWorkItemSearchApiResult) SetIsAutomated(v bool) {
 	o.IsAutomated = v
 }
 
+// GetType returns the Type field value
+func (o *TestPlanTestPointsWorkItemSearchApiResult) GetType() WorkItemEntityTypeApiModel {
+	if o == nil {
+		var ret WorkItemEntityTypeApiModel
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *TestPlanTestPointsWorkItemSearchApiResult) GetTypeOk() (*WorkItemEntityTypeApiModel, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *TestPlanTestPointsWorkItemSearchApiResult) SetType(v WorkItemEntityTypeApiModel) {
+	o.Type = v
+}
+
 // GetName returns the Name field value
 func (o *TestPlanTestPointsWorkItemSearchApiResult) GetName() string {
 	if o == nil {
@@ -580,6 +606,7 @@ func (o TestPlanTestPointsWorkItemSearchApiResult) ToMap() (map[string]interface
 		toSerialize["orderRank"] = o.OrderRank.Get()
 	}
 	toSerialize["isAutomated"] = o.IsAutomated
+	toSerialize["type"] = o.Type
 	toSerialize["name"] = o.Name
 	toSerialize["priority"] = o.Priority
 	toSerialize["section"] = o.Section
@@ -604,6 +631,7 @@ func (o *TestPlanTestPointsWorkItemSearchApiResult) UnmarshalJSON(data []byte) (
 		"tags",
 		"attributes",
 		"isAutomated",
+		"type",
 		"name",
 		"priority",
 		"section",

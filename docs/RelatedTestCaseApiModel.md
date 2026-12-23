@@ -1,46 +1,46 @@
-# AutoTestCaseResult
+# RelatedTestCaseApiModel
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** |  | 
+**Id** | **string** | Unique identifier of the related test case | 
 
 ## Methods
 
-### NewAutoTestCaseResult
+### NewRelatedTestCaseApiModel
 
-`func NewAutoTestCaseResult(id string, ) *AutoTestCaseResult`
+`func NewRelatedTestCaseApiModel(id string, ) *RelatedTestCaseApiModel`
 
-NewAutoTestCaseResult instantiates a new AutoTestCaseResult object
+NewRelatedTestCaseApiModel instantiates a new RelatedTestCaseApiModel object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewAutoTestCaseResultWithDefaults
+### NewRelatedTestCaseApiModelWithDefaults
 
-`func NewAutoTestCaseResultWithDefaults() *AutoTestCaseResult`
+`func NewRelatedTestCaseApiModelWithDefaults() *RelatedTestCaseApiModel`
 
-NewAutoTestCaseResultWithDefaults instantiates a new AutoTestCaseResult object
+NewRelatedTestCaseApiModelWithDefaults instantiates a new RelatedTestCaseApiModel object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *AutoTestCaseResult) GetId() string`
+`func (o *RelatedTestCaseApiModel) GetId() string`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *AutoTestCaseResult) GetIdOk() (*string, bool)`
+`func (o *RelatedTestCaseApiModel) GetIdOk() (*string, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *AutoTestCaseResult) SetId(v string)`
+`func (o *RelatedTestCaseApiModel) SetId(v string)`
 
 SetId sets Id field to given value.
 

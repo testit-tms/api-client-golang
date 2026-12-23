@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **Title** | Pointer to **NullableString** | Name of the autotest in autotest&#39;s card | [optional] 
 **Description** | Pointer to **NullableString** | Description of the autotest in autotest&#39;s card | [optional] 
 **IsFlaky** | Pointer to **NullableBool** | Indicates if the autotest is marked as flaky | [optional] 
+**Layer** | Pointer to [**NullableLayerApiModel**](LayerApiModel.md) | Layer of the autotest. Assigns layer by rules if omitted. | [optional] 
 **ResetLayer** | Pointer to **NullableBool** | Indicates if the autotest layer should be reset. | [optional] 
 **Steps** | Pointer to [**[]AutoTestStepApiModel**](AutoTestStepApiModel.md) | Collection of the autotest steps | [optional] 
 **Setup** | Pointer to [**[]AutoTestStepApiModel**](AutoTestStepApiModel.md) | Collection of the autotest setup steps | [optional] 
@@ -348,6 +349,41 @@ HasIsFlaky returns a boolean if a field has been set.
 `func (o *AutoTestUpdateApiModel) UnsetIsFlaky()`
 
 UnsetIsFlaky ensures that no value is present for IsFlaky, not even an explicit nil
+### GetLayer
+
+`func (o *AutoTestUpdateApiModel) GetLayer() LayerApiModel`
+
+GetLayer returns the Layer field if non-nil, zero value otherwise.
+
+### GetLayerOk
+
+`func (o *AutoTestUpdateApiModel) GetLayerOk() (*LayerApiModel, bool)`
+
+GetLayerOk returns a tuple with the Layer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLayer
+
+`func (o *AutoTestUpdateApiModel) SetLayer(v LayerApiModel)`
+
+SetLayer sets Layer field to given value.
+
+### HasLayer
+
+`func (o *AutoTestUpdateApiModel) HasLayer() bool`
+
+HasLayer returns a boolean if a field has been set.
+
+### SetLayerNil
+
+`func (o *AutoTestUpdateApiModel) SetLayerNil(b bool)`
+
+ SetLayerNil sets the value for Layer to be an explicit nil
+
+### UnsetLayer
+`func (o *AutoTestUpdateApiModel) UnsetLayer()`
+
+UnsetLayer ensures that no value is present for Layer, not even an explicit nil
 ### GetResetLayer
 
 `func (o *AutoTestUpdateApiModel) GetResetLayer() bool`

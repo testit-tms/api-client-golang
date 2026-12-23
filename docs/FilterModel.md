@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **ModifiedById** | Pointer to **NullableString** |  | [optional] 
 **Data** | Pointer to [**NullableWorkItemSearchQueryModel**](WorkItemSearchQueryModel.md) |  | [optional] 
 **ProjectId** | **string** |  | 
-**FieldsToShow** | Pointer to **interface{}** |  | [optional] 
+**FieldsToShow** | **interface{}** |  | 
 **Name** | **string** |  | 
 **Id** | **string** | Unique ID of the entity | 
 **IsDeleted** | **bool** | Indicates if the entity is deleted | 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewFilterModel
 
-`func NewFilterModel(createdDate time.Time, createdById string, projectId string, name string, id string, isDeleted bool, ) *FilterModel`
+`func NewFilterModel(createdDate time.Time, createdById string, projectId string, fieldsToShow interface{}, name string, id string, isDeleted bool, ) *FilterModel`
 
 NewFilterModel instantiates a new FilterModel object
 This constructor will assign default values to properties that have it defined,
@@ -218,11 +218,6 @@ and a boolean to check if the value has been set.
 
 SetFieldsToShow sets FieldsToShow field to given value.
 
-### HasFieldsToShow
-
-`func (o *FilterModel) HasFieldsToShow() bool`
-
-HasFieldsToShow returns a boolean if a field has been set.
 
 ### SetFieldsToShowNil
 

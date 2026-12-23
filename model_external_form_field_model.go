@@ -26,15 +26,15 @@ type ExternalFormFieldModel struct {
 	HelpText NullableString `json:"helpText,omitempty"`
 	Type NullableString `json:"type,omitempty"`
 	ArrayValuesType NullableString `json:"arrayValuesType,omitempty"`
-	DefaultValue interface{} `json:"defaultValue,omitempty"`
+	DefaultValue interface{} `json:"defaultValue"`
 	IsCustomValueAllowed bool `json:"isCustomValueAllowed"`
 	AutoCompleteUrl NullableString `json:"autoCompleteUrl,omitempty"`
 	ControlType NullableString `json:"controlType,omitempty"`
 	MinLength NullableFloat64 `json:"minLength,omitempty"`
 	MaxLength NullableFloat64 `json:"maxLength,omitempty"`
 	IsRequired NullableBool `json:"isRequired,omitempty"`
-	Min interface{} `json:"min,omitempty"`
-	Max interface{} `json:"max,omitempty"`
+	Min interface{} `json:"min"`
+	Max interface{} `json:"max"`
 }
 
 type _ExternalFormFieldModel ExternalFormFieldModel
@@ -43,9 +43,12 @@ type _ExternalFormFieldModel ExternalFormFieldModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExternalFormFieldModel(isCustomValueAllowed bool) *ExternalFormFieldModel {
+func NewExternalFormFieldModel(defaultValue interface{}, isCustomValueAllowed bool, min interface{}, max interface{}) *ExternalFormFieldModel {
 	this := ExternalFormFieldModel{}
+	this.DefaultValue = defaultValue
 	this.IsCustomValueAllowed = isCustomValueAllowed
+	this.Min = min
+	this.Max = max
 	return &this
 }
 
@@ -267,16 +270,18 @@ func (o *ExternalFormFieldModel) UnsetArrayValuesType() {
 	o.ArrayValuesType.Unset()
 }
 
-// GetDefaultValue returns the DefaultValue field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDefaultValue returns the DefaultValue field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *ExternalFormFieldModel) GetDefaultValue() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.DefaultValue
 }
 
-// GetDefaultValueOk returns a tuple with the DefaultValue field value if set, nil otherwise
+// GetDefaultValueOk returns a tuple with the DefaultValue field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExternalFormFieldModel) GetDefaultValueOk() (*interface{}, bool) {
@@ -286,16 +291,7 @@ func (o *ExternalFormFieldModel) GetDefaultValueOk() (*interface{}, bool) {
 	return &o.DefaultValue, true
 }
 
-// HasDefaultValue returns a boolean if a field has been set.
-func (o *ExternalFormFieldModel) HasDefaultValue() bool {
-	if o != nil && !IsNil(o.DefaultValue) {
-		return true
-	}
-
-	return false
-}
-
-// SetDefaultValue gets a reference to the given interface{} and assigns it to the DefaultValue field.
+// SetDefaultValue sets field value
 func (o *ExternalFormFieldModel) SetDefaultValue(v interface{}) {
 	o.DefaultValue = v
 }
@@ -534,16 +530,18 @@ func (o *ExternalFormFieldModel) UnsetIsRequired() {
 	o.IsRequired.Unset()
 }
 
-// GetMin returns the Min field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetMin returns the Min field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *ExternalFormFieldModel) GetMin() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.Min
 }
 
-// GetMinOk returns a tuple with the Min field value if set, nil otherwise
+// GetMinOk returns a tuple with the Min field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExternalFormFieldModel) GetMinOk() (*interface{}, bool) {
@@ -553,30 +551,23 @@ func (o *ExternalFormFieldModel) GetMinOk() (*interface{}, bool) {
 	return &o.Min, true
 }
 
-// HasMin returns a boolean if a field has been set.
-func (o *ExternalFormFieldModel) HasMin() bool {
-	if o != nil && !IsNil(o.Min) {
-		return true
-	}
-
-	return false
-}
-
-// SetMin gets a reference to the given interface{} and assigns it to the Min field.
+// SetMin sets field value
 func (o *ExternalFormFieldModel) SetMin(v interface{}) {
 	o.Min = v
 }
 
-// GetMax returns the Max field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetMax returns the Max field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *ExternalFormFieldModel) GetMax() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.Max
 }
 
-// GetMaxOk returns a tuple with the Max field value if set, nil otherwise
+// GetMaxOk returns a tuple with the Max field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExternalFormFieldModel) GetMaxOk() (*interface{}, bool) {
@@ -586,16 +577,7 @@ func (o *ExternalFormFieldModel) GetMaxOk() (*interface{}, bool) {
 	return &o.Max, true
 }
 
-// HasMax returns a boolean if a field has been set.
-func (o *ExternalFormFieldModel) HasMax() bool {
-	if o != nil && !IsNil(o.Max) {
-		return true
-	}
-
-	return false
-}
-
-// SetMax gets a reference to the given interface{} and assigns it to the Max field.
+// SetMax sets field value
 func (o *ExternalFormFieldModel) SetMax(v interface{}) {
 	o.Max = v
 }
@@ -658,7 +640,10 @@ func (o *ExternalFormFieldModel) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"defaultValue",
 		"isCustomValueAllowed",
+		"min",
+		"max",
 	}
 
 	allProperties := make(map[string]interface{})

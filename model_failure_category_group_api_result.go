@@ -22,9 +22,9 @@ var _ MappedNullable = &FailureCategoryGroupApiResult{}
 // FailureCategoryGroupApiResult struct for FailureCategoryGroupApiResult
 type FailureCategoryGroupApiResult struct {
 	// Group field value
-	FieldValue interface{} `json:"fieldValue,omitempty"`
+	FieldValue interface{} `json:"fieldValue"`
 	// Group display field value
-	DisplayFieldValue interface{} `json:"displayFieldValue,omitempty"`
+	DisplayFieldValue interface{} `json:"displayFieldValue"`
 	// Group entries count
 	Count int32 `json:"count"`
 }
@@ -35,8 +35,10 @@ type _FailureCategoryGroupApiResult FailureCategoryGroupApiResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFailureCategoryGroupApiResult(count int32) *FailureCategoryGroupApiResult {
+func NewFailureCategoryGroupApiResult(fieldValue interface{}, displayFieldValue interface{}, count int32) *FailureCategoryGroupApiResult {
 	this := FailureCategoryGroupApiResult{}
+	this.FieldValue = fieldValue
+	this.DisplayFieldValue = displayFieldValue
 	this.Count = count
 	return &this
 }
@@ -49,16 +51,18 @@ func NewFailureCategoryGroupApiResultWithDefaults() *FailureCategoryGroupApiResu
 	return &this
 }
 
-// GetFieldValue returns the FieldValue field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetFieldValue returns the FieldValue field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *FailureCategoryGroupApiResult) GetFieldValue() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.FieldValue
 }
 
-// GetFieldValueOk returns a tuple with the FieldValue field value if set, nil otherwise
+// GetFieldValueOk returns a tuple with the FieldValue field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *FailureCategoryGroupApiResult) GetFieldValueOk() (*interface{}, bool) {
@@ -68,30 +72,23 @@ func (o *FailureCategoryGroupApiResult) GetFieldValueOk() (*interface{}, bool) {
 	return &o.FieldValue, true
 }
 
-// HasFieldValue returns a boolean if a field has been set.
-func (o *FailureCategoryGroupApiResult) HasFieldValue() bool {
-	if o != nil && !IsNil(o.FieldValue) {
-		return true
-	}
-
-	return false
-}
-
-// SetFieldValue gets a reference to the given interface{} and assigns it to the FieldValue field.
+// SetFieldValue sets field value
 func (o *FailureCategoryGroupApiResult) SetFieldValue(v interface{}) {
 	o.FieldValue = v
 }
 
-// GetDisplayFieldValue returns the DisplayFieldValue field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDisplayFieldValue returns the DisplayFieldValue field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *FailureCategoryGroupApiResult) GetDisplayFieldValue() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.DisplayFieldValue
 }
 
-// GetDisplayFieldValueOk returns a tuple with the DisplayFieldValue field value if set, nil otherwise
+// GetDisplayFieldValueOk returns a tuple with the DisplayFieldValue field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *FailureCategoryGroupApiResult) GetDisplayFieldValueOk() (*interface{}, bool) {
@@ -101,16 +98,7 @@ func (o *FailureCategoryGroupApiResult) GetDisplayFieldValueOk() (*interface{}, 
 	return &o.DisplayFieldValue, true
 }
 
-// HasDisplayFieldValue returns a boolean if a field has been set.
-func (o *FailureCategoryGroupApiResult) HasDisplayFieldValue() bool {
-	if o != nil && !IsNil(o.DisplayFieldValue) {
-		return true
-	}
-
-	return false
-}
-
-// SetDisplayFieldValue gets a reference to the given interface{} and assigns it to the DisplayFieldValue field.
+// SetDisplayFieldValue sets field value
 func (o *FailureCategoryGroupApiResult) SetDisplayFieldValue(v interface{}) {
 	o.DisplayFieldValue = v
 }
@@ -164,6 +152,8 @@ func (o *FailureCategoryGroupApiResult) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"fieldValue",
+		"displayFieldValue",
 		"count",
 	}
 

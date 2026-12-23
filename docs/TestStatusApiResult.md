@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** |  | 
-**Name** | **string** |  | 
-**Type** | [**TestStatusApiType**](TestStatusApiType.md) | Collection of possible status types | 
-**IsSystem** | **bool** |  | 
-**Code** | **string** |  | 
-**Description** | Pointer to **NullableString** |  | [optional] 
+**Id** | **string** | Identifier of the test status. | 
+**Name** | **string** | Name of the test status. | 
+**Type** | [**TestStatusApiType**](TestStatusApiType.md) | Type of the test status. | 
+**IsSystem** | **bool** | Indicates whether the test status is a system one. | 
+**Code** | **string** | Code of the test status. | 
+**Description** | Pointer to **NullableString** | Description of the test status. | [optional] 
 
 ## Methods
 

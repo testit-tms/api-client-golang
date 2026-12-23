@@ -41,6 +41,8 @@ type AutoTestUpdateApiModel struct {
 	Description NullableString `json:"description,omitempty"`
 	// Indicates if the autotest is marked as flaky
 	IsFlaky NullableBool `json:"isFlaky,omitempty"`
+	// Layer of the autotest. Assigns layer by rules if omitted.
+	Layer NullableLayerApiModel `json:"layer,omitempty"`
 	// Indicates if the autotest layer should be reset.
 	ResetLayer NullableBool `json:"resetLayer,omitempty"`
 	// Collection of the autotest steps
@@ -450,6 +452,48 @@ func (o *AutoTestUpdateApiModel) UnsetIsFlaky() {
 	o.IsFlaky.Unset()
 }
 
+// GetLayer returns the Layer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AutoTestUpdateApiModel) GetLayer() LayerApiModel {
+	if o == nil || IsNil(o.Layer.Get()) {
+		var ret LayerApiModel
+		return ret
+	}
+	return *o.Layer.Get()
+}
+
+// GetLayerOk returns a tuple with the Layer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AutoTestUpdateApiModel) GetLayerOk() (*LayerApiModel, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Layer.Get(), o.Layer.IsSet()
+}
+
+// HasLayer returns a boolean if a field has been set.
+func (o *AutoTestUpdateApiModel) HasLayer() bool {
+	if o != nil && o.Layer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLayer gets a reference to the given NullableLayerApiModel and assigns it to the Layer field.
+func (o *AutoTestUpdateApiModel) SetLayer(v LayerApiModel) {
+	o.Layer.Set(&v)
+}
+// SetLayerNil sets the value for Layer to be an explicit nil
+func (o *AutoTestUpdateApiModel) SetLayerNil() {
+	o.Layer.Set(nil)
+}
+
+// UnsetLayer ensures that no value is present for Layer, not even an explicit nil
+func (o *AutoTestUpdateApiModel) UnsetLayer() {
+	o.Layer.Unset()
+}
+
 // GetResetLayer returns the ResetLayer field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AutoTestUpdateApiModel) GetResetLayer() bool {
 	if o == nil || IsNil(o.ResetLayer.Get()) {
@@ -792,6 +836,9 @@ func (o AutoTestUpdateApiModel) ToMap() (map[string]interface{}, error) {
 	}
 	if o.IsFlaky.IsSet() {
 		toSerialize["isFlaky"] = o.IsFlaky.Get()
+	}
+	if o.Layer.IsSet() {
+		toSerialize["layer"] = o.Layer.Get()
 	}
 	if o.ResetLayer.IsSet() {
 		toSerialize["resetLayer"] = o.ResetLayer.Get()

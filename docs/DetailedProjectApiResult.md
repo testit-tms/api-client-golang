@@ -23,12 +23,14 @@ Name | Type | Description | Notes
 **GlobalId** | **int64** | Global ID of the project | 
 **Type** | [**ProjectType**](ProjectType.md) | Type of the project | 
 **WorkflowId** | **string** | ID of the workflow used in project | 
+**TestStrategy** | [**TestStrategy**](TestStrategy.md) | Test strategy of the project | 
+**TestCaseCoverageMode** | [**TestCaseCoverageMode**](TestCaseCoverageMode.md) | Coverage mode of test cases of the project | 
 
 ## Methods
 
 ### NewDetailedProjectApiResult
 
-`func NewDetailedProjectApiResult(id string, name string, isFavorite bool, workItemsCount int64, isDeleted bool, createdDate time.Time, createdById string, globalId int64, type_ ProjectType, workflowId string, ) *DetailedProjectApiResult`
+`func NewDetailedProjectApiResult(id string, name string, isFavorite bool, workItemsCount int64, isDeleted bool, createdDate time.Time, createdById string, globalId int64, type_ ProjectType, workflowId string, testStrategy TestStrategy, testCaseCoverageMode TestCaseCoverageMode, ) *DetailedProjectApiResult`
 
 NewDetailedProjectApiResult instantiates a new DetailedProjectApiResult object
 This constructor will assign default values to properties that have it defined,
@@ -556,6 +558,46 @@ and a boolean to check if the value has been set.
 `func (o *DetailedProjectApiResult) SetWorkflowId(v string)`
 
 SetWorkflowId sets WorkflowId field to given value.
+
+
+### GetTestStrategy
+
+`func (o *DetailedProjectApiResult) GetTestStrategy() TestStrategy`
+
+GetTestStrategy returns the TestStrategy field if non-nil, zero value otherwise.
+
+### GetTestStrategyOk
+
+`func (o *DetailedProjectApiResult) GetTestStrategyOk() (*TestStrategy, bool)`
+
+GetTestStrategyOk returns a tuple with the TestStrategy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTestStrategy
+
+`func (o *DetailedProjectApiResult) SetTestStrategy(v TestStrategy)`
+
+SetTestStrategy sets TestStrategy field to given value.
+
+
+### GetTestCaseCoverageMode
+
+`func (o *DetailedProjectApiResult) GetTestCaseCoverageMode() TestCaseCoverageMode`
+
+GetTestCaseCoverageMode returns the TestCaseCoverageMode field if non-nil, zero value otherwise.
+
+### GetTestCaseCoverageModeOk
+
+`func (o *DetailedProjectApiResult) GetTestCaseCoverageModeOk() (*TestCaseCoverageMode, bool)`
+
+GetTestCaseCoverageModeOk returns a tuple with the TestCaseCoverageMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTestCaseCoverageMode
+
+`func (o *DetailedProjectApiResult) SetTestCaseCoverageMode(v TestCaseCoverageMode)`
+
+SetTestCaseCoverageMode sets TestCaseCoverageMode field to given value.
 
 
 
