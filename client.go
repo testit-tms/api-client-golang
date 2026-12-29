@@ -49,13 +49,9 @@ type APIClient struct {
 
 	// API Services
 
-	AIServicesAPIAPI *AIServicesAPIAPIService
-
 	AttachmentsAPI *AttachmentsAPIService
 
 	AutoTestsAPI *AutoTestsAPIService
-
-	AutoTestsProjectAPI *AutoTestsProjectAPIService
 
 	BackgroundJobsAPI *BackgroundJobsAPIService
 
@@ -69,10 +65,6 @@ type APIClient struct {
 
 	ExternalIssuesAPI *ExternalIssuesAPIService
 
-	ExternalServicesAPI *ExternalServicesAPIService
-
-	FailureCategoriesAPI *FailureCategoriesAPIService
-
 	NotificationsAPI *NotificationsAPIService
 
 	OpenIdConnectionsAPI *OpenIdConnectionsAPIService
@@ -84,10 +76,6 @@ type APIClient struct {
 	ProjectAttributesAPI *ProjectAttributesAPIService
 
 	ProjectConfigurationsAPI *ProjectConfigurationsAPIService
-
-	ProjectExternalServicesAPI *ProjectExternalServicesAPIService
-
-	ProjectFailureCategoriesAPI *ProjectFailureCategoriesAPIService
 
 	ProjectSectionsAPI *ProjectSectionsAPIService
 
@@ -123,8 +111,6 @@ type APIClient struct {
 
 	UserRoleAssignmentsAPI *UserRoleAssignmentsAPIService
 
-	UserStoragesAPI *UserStoragesAPIService
-
 	UsersAPI *UsersAPIService
 
 	WebhooksAPI *WebhooksAPIService
@@ -154,26 +140,20 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.common.client = c
 
 	// API Services
-	c.AIServicesAPIAPI = (*AIServicesAPIAPIService)(&c.common)
 	c.AttachmentsAPI = (*AttachmentsAPIService)(&c.common)
 	c.AutoTestsAPI = (*AutoTestsAPIService)(&c.common)
-	c.AutoTestsProjectAPI = (*AutoTestsProjectAPIService)(&c.common)
 	c.BackgroundJobsAPI = (*BackgroundJobsAPIService)(&c.common)
 	c.ConfigurationParametersAPI = (*ConfigurationParametersAPIService)(&c.common)
 	c.ConfigurationsAPI = (*ConfigurationsAPIService)(&c.common)
 	c.CustomAttributeTemplatesAPI = (*CustomAttributeTemplatesAPIService)(&c.common)
 	c.CustomAttributesAPI = (*CustomAttributesAPIService)(&c.common)
 	c.ExternalIssuesAPI = (*ExternalIssuesAPIService)(&c.common)
-	c.ExternalServicesAPI = (*ExternalServicesAPIService)(&c.common)
-	c.FailureCategoriesAPI = (*FailureCategoriesAPIService)(&c.common)
 	c.NotificationsAPI = (*NotificationsAPIService)(&c.common)
 	c.OpenIdConnectionsAPI = (*OpenIdConnectionsAPIService)(&c.common)
 	c.ParametersAPI = (*ParametersAPIService)(&c.common)
 	c.ProjectAttributeTemplatesAPI = (*ProjectAttributeTemplatesAPIService)(&c.common)
 	c.ProjectAttributesAPI = (*ProjectAttributesAPIService)(&c.common)
 	c.ProjectConfigurationsAPI = (*ProjectConfigurationsAPIService)(&c.common)
-	c.ProjectExternalServicesAPI = (*ProjectExternalServicesAPIService)(&c.common)
-	c.ProjectFailureCategoriesAPI = (*ProjectFailureCategoriesAPIService)(&c.common)
 	c.ProjectSectionsAPI = (*ProjectSectionsAPIService)(&c.common)
 	c.ProjectSettingsAPI = (*ProjectSettingsAPIService)(&c.common)
 	c.ProjectTestPlanAttributesAPI = (*ProjectTestPlanAttributesAPIService)(&c.common)
@@ -191,7 +171,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.TestStatusesAPI = (*TestStatusesAPIService)(&c.common)
 	c.TestSuitesAPI = (*TestSuitesAPIService)(&c.common)
 	c.UserRoleAssignmentsAPI = (*UserRoleAssignmentsAPIService)(&c.common)
-	c.UserStoragesAPI = (*UserStoragesAPIService)(&c.common)
 	c.UsersAPI = (*UsersAPIService)(&c.common)
 	c.WebhooksAPI = (*WebhooksAPIService)(&c.common)
 	c.WebhooksLogsAPI = (*WebhooksLogsAPIService)(&c.common)

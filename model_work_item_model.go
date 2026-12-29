@@ -31,8 +31,6 @@ type WorkItemModel struct {
 	EntityTypeName WorkItemTypeModel `json:"entityTypeName"`
 	IsAutomated bool `json:"isAutomated"`
 	AutoTests []AutoTestModel `json:"autoTests,omitempty"`
-	ManualTestId NullableString `json:"manualTestId,omitempty"`
-	AutoTestCases []AutoTestCaseResult `json:"autoTestCases,omitempty"`
 	Attachments []AttachmentModel `json:"attachments,omitempty"`
 	SectionPreconditionSteps []StepModel `json:"sectionPreconditionSteps,omitempty"`
 	SectionPostconditionSteps []StepModel `json:"sectionPostconditionSteps,omitempty"`
@@ -282,81 +280,6 @@ func (o *WorkItemModel) HasAutoTests() bool {
 // SetAutoTests gets a reference to the given []AutoTestModel and assigns it to the AutoTests field.
 func (o *WorkItemModel) SetAutoTests(v []AutoTestModel) {
 	o.AutoTests = v
-}
-
-// GetManualTestId returns the ManualTestId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WorkItemModel) GetManualTestId() string {
-	if o == nil || IsNil(o.ManualTestId.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.ManualTestId.Get()
-}
-
-// GetManualTestIdOk returns a tuple with the ManualTestId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorkItemModel) GetManualTestIdOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.ManualTestId.Get(), o.ManualTestId.IsSet()
-}
-
-// HasManualTestId returns a boolean if a field has been set.
-func (o *WorkItemModel) HasManualTestId() bool {
-	if o != nil && o.ManualTestId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetManualTestId gets a reference to the given NullableString and assigns it to the ManualTestId field.
-func (o *WorkItemModel) SetManualTestId(v string) {
-	o.ManualTestId.Set(&v)
-}
-// SetManualTestIdNil sets the value for ManualTestId to be an explicit nil
-func (o *WorkItemModel) SetManualTestIdNil() {
-	o.ManualTestId.Set(nil)
-}
-
-// UnsetManualTestId ensures that no value is present for ManualTestId, not even an explicit nil
-func (o *WorkItemModel) UnsetManualTestId() {
-	o.ManualTestId.Unset()
-}
-
-// GetAutoTestCases returns the AutoTestCases field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WorkItemModel) GetAutoTestCases() []AutoTestCaseResult {
-	if o == nil {
-		var ret []AutoTestCaseResult
-		return ret
-	}
-	return o.AutoTestCases
-}
-
-// GetAutoTestCasesOk returns a tuple with the AutoTestCases field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorkItemModel) GetAutoTestCasesOk() ([]AutoTestCaseResult, bool) {
-	if o == nil || IsNil(o.AutoTestCases) {
-		return nil, false
-	}
-	return o.AutoTestCases, true
-}
-
-// HasAutoTestCases returns a boolean if a field has been set.
-func (o *WorkItemModel) HasAutoTestCases() bool {
-	if o != nil && !IsNil(o.AutoTestCases) {
-		return true
-	}
-
-	return false
-}
-
-// SetAutoTestCases gets a reference to the given []AutoTestCaseResult and assigns it to the AutoTestCases field.
-func (o *WorkItemModel) SetAutoTestCases(v []AutoTestCaseResult) {
-	o.AutoTestCases = v
 }
 
 // GetAttachments returns the Attachments field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1133,12 +1056,6 @@ func (o WorkItemModel) ToMap() (map[string]interface{}, error) {
 	toSerialize["isAutomated"] = o.IsAutomated
 	if o.AutoTests != nil {
 		toSerialize["autoTests"] = o.AutoTests
-	}
-	if o.ManualTestId.IsSet() {
-		toSerialize["manualTestId"] = o.ManualTestId.Get()
-	}
-	if o.AutoTestCases != nil {
-		toSerialize["autoTestCases"] = o.AutoTestCases
 	}
 	if o.Attachments != nil {
 		toSerialize["attachments"] = o.Attachments

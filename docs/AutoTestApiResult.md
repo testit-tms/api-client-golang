@@ -35,7 +35,6 @@ Name | Type | Description | Notes
 **Links** | Pointer to [**[]LinkApiResult**](LinkApiResult.md) |  | [optional] 
 **Labels** | Pointer to [**[]LabelApiResult**](LabelApiResult.md) |  | [optional] 
 **Tags** | Pointer to **[]string** |  | [optional] 
-**ManualTestId** | Pointer to **NullableString** |  | [optional] 
 
 ## Methods
 
@@ -1006,41 +1005,6 @@ HasTags returns a boolean if a field has been set.
 `func (o *AutoTestApiResult) UnsetTags()`
 
 UnsetTags ensures that no value is present for Tags, not even an explicit nil
-### GetManualTestId
-
-`func (o *AutoTestApiResult) GetManualTestId() string`
-
-GetManualTestId returns the ManualTestId field if non-nil, zero value otherwise.
-
-### GetManualTestIdOk
-
-`func (o *AutoTestApiResult) GetManualTestIdOk() (*string, bool)`
-
-GetManualTestIdOk returns a tuple with the ManualTestId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetManualTestId
-
-`func (o *AutoTestApiResult) SetManualTestId(v string)`
-
-SetManualTestId sets ManualTestId field to given value.
-
-### HasManualTestId
-
-`func (o *AutoTestApiResult) HasManualTestId() bool`
-
-HasManualTestId returns a boolean if a field has been set.
-
-### SetManualTestIdNil
-
-`func (o *AutoTestApiResult) SetManualTestIdNil(b bool)`
-
- SetManualTestIdNil sets the value for ManualTestId to be an explicit nil
-
-### UnsetManualTestId
-`func (o *AutoTestApiResult) UnsetManualTestId()`
-
-UnsetManualTestId ensures that no value is present for ManualTestId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

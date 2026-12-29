@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # Настройка переменных
-FILE_NAME="v2-swagger.json"
-NEW_VERSION="v3.7.2-tms-6.0"
+FILE_NAME="swagger_6_0_v2.json"
+NEW_VERSION="v3.7.3-tms-6.0"
 GENERATOR="openapi-generator-cli-7.18.0.jar"
 CONFIG="config/genConfig.yml"
 
